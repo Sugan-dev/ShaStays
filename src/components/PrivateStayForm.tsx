@@ -34,8 +34,6 @@ export function PrivateStayForm() {
     const rooms = String(form.get("rooms") || "");
     const vehicle = String(form.get("vehicle") || "");
     const nights = String(form.get("nights") || "").trim();
-    const food = String(form.get("food") || "");
-    const sightseeing = String(form.get("sightseeing") || "");
     const note = String(form.get("note") || "").trim();
 
     if (!/^\d+$/.test(guests) || Number(guests) < 1) {
@@ -56,8 +54,6 @@ export function PrivateStayForm() {
       `Rooms: ${rooms}`,
       `Vehicle: ${vehicle}`,
       `Nights: ${nights}`,
-      `Food required: ${food}`,
-      `Sightseeing required: ${sightseeing}`,
       note ? `Message: ${note}` : "",
       "",
       "Please share availability and a personalised package. I understand this message does not reserve the property until you confirm.",
@@ -121,7 +117,7 @@ export function PrivateStayForm() {
           Number of Guests
           <input name="guests" type="number" required min={1} max={maxGroupSize} inputMode="numeric" className={fieldClass} />
           <span className="mt-2 block text-xs leading-relaxed font-normal text-muted">
-            The property sleeps up to {maxGroupSize} guests.
+            The property suits groups of 15 to 21 guests.
           </span>
         </label>
         <label className="block text-sm font-medium text-charcoal">
@@ -154,8 +150,6 @@ export function PrivateStayForm() {
           Number of Nights
           <input name="nights" type="number" required min={1} max={30} inputMode="numeric" className={fieldClass} />
         </label>
-        <Choice name="food" legend="Food Required?" />
-        <Choice name="sightseeing" legend="Sightseeing Required?" />
         <label className="block text-sm font-medium text-charcoal sm:col-span-2">
           Message
           <textarea
@@ -204,25 +198,6 @@ export function PrivateStayForm() {
         </div>
       ) : null}
     </form>
-  );
-}
-
-function Choice({ name, legend }: { name: string; legend: string }) {
-  return (
-    <fieldset>
-      <legend className="text-sm font-medium text-charcoal">{legend}</legend>
-      <div className="mt-2 grid grid-cols-2 gap-3">
-        {["Yes", "No"].map((option) => (
-          <label
-            key={option}
-            className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-line bg-paper text-sm has-[:checked]:border-forest has-[:checked]:bg-sand"
-          >
-            <input type="radio" name={name} value={option} required className="accent-forest" />
-            {option}
-          </label>
-        ))}
-      </div>
-    </fieldset>
   );
 }
 

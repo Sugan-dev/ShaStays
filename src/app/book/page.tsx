@@ -10,7 +10,7 @@ import { hasWhatsapp, whatsappAvailability, whatsappHref } from "@/lib/links";
 export const metadata = pageMeta({
   title: "Book a Room in Rameswaram",
   description:
-    "Check room availability at SHA Stays in Rameswaram, near the Abdul Kalam Memorial and about 5 km from Ramanathaswamy Temple. Enquire directly on WhatsApp.",
+    "Check room availability at SHA Stays in Rameswaram, under 500 m from the Abdul Kalam Memorial and about 5 km by road from Ramanathaswamy Temple. Enquire directly on WhatsApp.",
   path: "/book",
 });
 
@@ -18,7 +18,7 @@ export default function BookPage() {
   return (
     <>
       <PageHero eyebrow="Direct booking" title="Book Your Stay in Rameswaram" crumb="Book" path="/book">
-        SHA Stays is your peaceful boutique stay in Rameswaram — close to the places you came to discover, and comfortable enough to feel at home.
+        SHA Stays is a six-room, garden-view stay in Rameswaram. Send your dates and we reply with availability and the rate.
       </PageHero>
       <section className="py-16 md:py-20">
         <Container className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
@@ -52,7 +52,7 @@ export default function BookPage() {
               <span>
                 <span className="block font-medium text-forest">Travelling as a group?</span>
                 <span className="mt-1 block text-sm leading-relaxed text-muted">
-                  Book the entire property as a private stay for your family, friends or tour group.
+                  Book all six rooms as a private stay for your family, friends or group (15 to 21 guests).
                 </span>
               </span>
               <Icon name="arrow" className="mt-2 ml-auto h-4 w-4 shrink-0 text-forest transition-transform motion-safe:group-hover:translate-x-1" />

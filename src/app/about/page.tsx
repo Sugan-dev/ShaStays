@@ -9,7 +9,7 @@ import { aboutPhotos, pillars } from "@/lib/site";
 export const metadata = pageMeta({
   title: "About Our Six-Room Stay in Rameswaram",
   description:
-    "SHA Stays is a six-room boutique stay in Rameswaram near the Abdul Kalam Memorial, created for travellers who want comfort, easy access and a calmer place to rest.",
+    "SHA Stays is a six-room stay in Rameswaram near the Abdul Kalam Memorial, created for travellers who want comfort, easy access and a calmer place to rest.",
   path: "/about",
 });
 

@@ -56,6 +56,13 @@ export default function ExperiencePage() {
                   <h2 className="mt-3 font-serif text-4xl text-forest md:text-5xl">{place.name}</h2>
                   <p className="mt-4 text-lg leading-relaxed text-muted">{place.description}</p>
                   {place.details ? <p className="mt-4 leading-relaxed text-muted">{place.details}</p> : null}
+                  {place.slug === "ramanathaswamy-temple" ? (
+                    <div className="mt-5">
+                      <TextLink href="/blog/22-theerthams-of-rameswaram">
+                        Guide: the 22 theerthams — list, order and what to carry
+                      </TextLink>
+                    </div>
+                  ) : null}
                   {place.slug === "abdul-kalam-memorial" ? (
                     <div className="mt-5">
                       <TextLink href="/location">Staying near the memorial</TextLink>
@@ -74,7 +81,7 @@ export default function ExperiencePage() {
             <div>
               <h2 className="font-serif text-4xl leading-[1.05] text-forest md:text-5xl">Planning a family or temple trip?</h2>
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
-                SHA Stays is a comfortable base for all of this: near the Abdul Kalam Memorial, about 5 km from the temple, with free parking for your car or travelling vehicle.
+                SHA Stays is a comfortable base for all of this: under 500 m from the Abdul Kalam Memorial, about 5 km by road from the temple, with free, secured on-site parking for 4 cars; a mini van fits.
               </p>
             </div>
             <div className="flex flex-col items-start gap-4">

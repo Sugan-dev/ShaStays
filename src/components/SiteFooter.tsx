@@ -29,7 +29,7 @@ export function SiteFooter() {
         <div className="md:col-span-5">
           <Logo tone="ivory" />
           <p className="mt-6 max-w-sm font-serif text-4xl leading-tight text-ivory">{site.tagline}</p>
-          <p className="mt-3 text-sm text-sand/80">Boutique stay · Rameswaram, Tamil Nadu</p>
+          <p className="mt-3 text-sm text-sand/80">Six-room garden-view stay · Rameswaram, Tamil Nadu</p>
           <div className="mt-7">
             <ButtonLink href="/book" variant="terracotta">
               Book Your Stay

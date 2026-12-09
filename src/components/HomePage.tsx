@@ -8,15 +8,17 @@ import { PhotoGrid } from "@/components/PhotoGrid";
 import { Reviews } from "@/components/Reviews";
 import { RoomCard } from "@/components/RoomCard";
 import { SectionIntro } from "@/components/SectionIntro";
+import { homeFaqs } from "@/lib/faqs/home";
 import {
   contact,
   dayPlan,
-  faqs,
   galleryPhotos,
   hero,
   homeGallery,
   mattressNote,
+  parkingLine,
   places,
+  publicAddress,
   reasons,
   rooms,
   trustBar,
@@ -25,10 +27,8 @@ import { cx, hasWhatsapp, whatsappAvailability, whatsappHref } from "@/lib/links
 
 const privateHighlights = [
   "Entire 6-room property",
-  "Ideal for families and groups",
-  "Suits road trips by car or 15–21 seater van",
-  "Convenient parking",
-  "Groups of up to 21 guests",
+  "Groups of 15 to 21 guests",
+  parkingLine,
   "Your base for Rameswaram sightseeing",
 ];
 
@@ -43,6 +43,7 @@ export function HomePage() {
       <TrustBar />
       <Intro />
       <Rooms />
+      <Parking />
       <PrivateStay />
       <WhySha />
       <Explore />
@@ -73,31 +74,26 @@ function Hero() {
       </picture>
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-deep via-forest-deep/60 to-forest-deep/10 lg:bg-[linear-gradient(100deg,rgba(16,40,34,0.9)_0%,rgba(16,40,34,0.75)_36%,rgba(16,40,34,0.3)_64%,rgba(16,40,34,0.08)_100%)]" />
       <Container className="flex min-h-[calc(100svh-6.5rem)] flex-col justify-end pt-12 pb-8 md:pt-24 md:pb-16 lg:min-h-[min(calc(100svh-6.5rem),52rem)]">
-        <h1 className="rise eyebrow text-sand">Rooms &amp; family stays in Rameswaram</h1>
+        <h1 className="rise eyebrow text-sand">Family rooms in Rameswaram, with easy parking</h1>
         <p className="rise rise-delay-1 mt-4 max-w-4xl font-serif text-[clamp(3.1rem,8vw,6.75rem)] leading-[0.92] text-white [text-shadow:0_2px_24px_rgba(8,20,17,0.5)]">
-          Stay Close.
-          <br />
-          Feel at Home.
+          Stay Beyond Ordinary.
         </p>
         <p className="rise rise-delay-2 mt-4 max-w-lg text-[1.05rem] leading-relaxed text-white md:mt-5 md:text-xl">
-          A peaceful boutique stay in Rameswaram, close to the places that matter.
+          SHA Stays is a six-room, garden-view stay on NH 87, Rameswaram, with AC family rooms and free, secured on-site parking for 4 cars. Book direct; we confirm availability and the rate when you enquire.
         </p>
         <ul className="rise rise-delay-2 mt-4 flex max-w-2xl flex-wrap items-center gap-x-3 gap-y-1 text-[0.8rem] text-ivory sm:text-sm md:mt-5">
           <li className="flex items-center gap-1.5">
             <Icon name="pin" className="h-4 w-4" />
-            200 m from Abdul Kalam Memorial
+            Under 500 m from Abdul Kalam Memorial
           </li>
           <li aria-hidden="true">·</li>
-          <li>~5 km from Ramanathaswamy Temple</li>
+          <li>About 5 km by road from Ramanathaswamy Temple</li>
           <li aria-hidden="true">·</li>
           <li>On NH 87</li>
         </ul>
         <div className="rise rise-delay-3 mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap md:mt-8">
           <ButtonLink href="/book" className="col-span-2 sm:col-span-1">
-            Book Your Stay
-          </ButtonLink>
-          <ButtonLink href="/rooms" variant="ghost" className="px-3 whitespace-nowrap sm:px-6">
-            Explore Rooms
+            Check Availability
           </ButtonLink>
           <ButtonLink
             href={whatsappHref(whatsappAvailability)}
@@ -106,7 +102,10 @@ function Hero() {
             icon="whatsapp"
             className="px-3 whitespace-nowrap sm:px-6"
           >
-            WhatsApp
+            Message Us on WhatsApp
+          </ButtonLink>
+          <ButtonLink href="/rooms" variant="ghost" className="px-3 whitespace-nowrap sm:px-6">
+            Explore Rooms
           </ButtonLink>
         </div>
       </Container>
@@ -139,16 +138,12 @@ function Intro() {
     <section className="py-20 md:py-28">
       <Container className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
         <div className="reveal">
-          <SectionIntro eyebrow="Welcome to SHA Stays" title="A quieter way to experience Rameswaram.">
+          <SectionIntro eyebrow="Welcome to SHA Stays" title="A calm garden-view base in Rameswaram.">
             <p>
-              SHA Stays is a thoughtfully designed, six-room boutique stay in Rameswaram: a comfortable, convenient base for families, pilgrims, couples and road-trip travellers exploring the island.
+              SHA Stays is a six-room stay for families, couples, pilgrims and road-trip groups exploring the island. The rooms look onto the garden, every room has AC, and you book direct with us.
             </p>
             <p className="mt-4">
-              Stay near the{" "}
-              <Link href="/location" className="text-forest underline underline-offset-4">
-                Dr. A.P.J. Abdul Kalam Memorial
-              </Link>
-              , about 5 km from Ramanathaswamy Temple, and come back each evening to a calm garden and a restful room.
+              The Dr. A.P.J. Abdul Kalam Memorial is under 500 m away, a short walk. Ramanathaswamy Temple is about 5 km by road, a short drive.
             </p>
           </SectionIntro>
           <div className="mt-8">
@@ -172,8 +167,8 @@ function Rooms() {
   return (
     <section id="rooms" className="border-y border-line bg-paper py-20 md:py-28">
       <Container>
-        <SectionIntro eyebrow="Rooms in Rameswaram" title="Comfortable rooms for couples and families.">
-          Two SHA King Rooms and four SHA Queen Rooms, each with a private bathroom, air conditioning, Wi-Fi and power backup.
+        <SectionIntro title="Family rooms in Rameswaram">
+          Two SHA King Rooms (3 in the bed, up to 4 with an extra bed) and four SHA Queen Rooms (2 in the bed, up to 3 with an extra bed). Every room has AC, a TV, Wi-Fi (shared property-wide) and a private bathroom.
         </SectionIntro>
         <div className="mt-12 grid gap-16 md:grid-cols-2 md:gap-8 lg:gap-12">
           {rooms.map((room) => (
@@ -187,6 +182,22 @@ function Rooms() {
           <ButtonLink href="/rooms" variant="outline" className="shrink-0">
             View all rooms
           </ButtonLink>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function Parking() {
+  return (
+    <section className="py-20 md:py-28">
+      <Container>
+        <h2 className="max-w-2xl font-serif text-[2.4rem] leading-[1.04] text-forest md:text-6xl">Parking and arriving by road</h2>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
+          {parkingLine} A good fit for families and road-trip groups who arrive in their own vehicle. There is CCTV on site.
+        </p>
+        <div className="mt-8">
+          <TextLink href="/location">Directions, the map and parking details</TextLink>
         </div>
       </Container>
     </section>
@@ -208,7 +219,7 @@ function PrivateStay() {
             Your group. Your stay. Your SHA.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-sand">
-            Travelling with family, friends or a group? Book the entire SHA Stays property exclusively for your group.
+            Travelling with family, friends or a group? You can book all six rooms as a private stay for groups of 15 to 21 guests.
           </p>
           <ul className="mt-8 grid gap-x-6 gap-y-3 sm:grid-cols-2">
             {privateHighlights.map((item) => (
@@ -219,7 +230,7 @@ function PrivateStay() {
             ))}
           </ul>
           <div className="mt-9 grid gap-3 sm:flex sm:flex-wrap">
-            <ButtonLink href="/private-resort">Explore Private Group Stay</ButtonLink>
+            <ButtonLink href="/private-resort">Enquire About Group Stays</ButtonLink>
             <ButtonLink href="/private-resort#quote" variant="ghost">
               Plan Your Group Stay
             </ButtonLink>
@@ -296,13 +307,13 @@ function Explore() {
           )}
         </ul>
         <p className="mt-4 text-xs text-muted">Landmark photographs show Rameswaram, via Wikimedia Commons.</p>
-        <div className="mt-12 grid gap-6 border-t border-forest/10 pt-8 md:grid-cols-[1fr_auto] md:items-center">
+        <p className="mt-12 max-w-3xl leading-relaxed text-muted">
+          SHA Stays is on NH 87, Rameswaram. It is under 500 m from the Abdul Kalam Memorial, a short walk. Ramanathaswamy Temple is about 5 km by road, a short drive, not a walk; plan to go by car or another vehicle.
+        </p>
+        <div className="mt-8 grid gap-6 border-t border-forest/10 pt-8 md:grid-cols-[1fr_auto] md:items-center">
           <div className="flex gap-3">
             <Icon name="pin" className="mt-0.5 text-forest" />
-            <div>
-              <p className="font-medium text-forest">{contact.addressLines[0]}</p>
-              <p className="text-sm text-muted">{contact.addressLines[1]} · On NH 87</p>
-            </div>
+            <p className="font-medium text-forest">{publicAddress}</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href={contact.directionsUrl} variant="forest" external>
@@ -347,6 +358,12 @@ function DayAtSha() {
               </li>
             ))}
           </ol>
+          <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted">
+            These are suggestions for planning your day. SHA Stays does not run tours.
+          </p>
+          <div className="mt-4">
+            <TextLink href="/experience">Places to visit in Rameswaram</TextLink>
+          </div>
         </div>
         <figure className="reveal">
           <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-forest">
@@ -393,7 +410,7 @@ function Faq() {
           </SectionIntro>
         </div>
         <div className="divide-y divide-line border-y border-line">
-          {faqs.map((item) => (
+          {homeFaqs.map((item) => (
             <details key={item.question} className="group">
               <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-6 py-4 text-left font-medium text-charcoal">
                 {item.question}

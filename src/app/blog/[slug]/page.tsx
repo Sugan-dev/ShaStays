@@ -7,7 +7,11 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Container } from "@/components/Container";
 import { FinalCta } from "@/components/FinalCta";
 import { JsonLd } from "@/components/JsonLd";
-import { formatBlogDate, getPost, posts, readingMinutes, relatedPosts } from "@/lib/blog";
+import { TheerthamsArticle } from "@/components/TheerthamsArticle";
+import { faqPageGraph } from "@/lib/faq";
+import { theerthamsFaqs } from "@/lib/faqs/theerthams";
+import articleSchema from "@/lib/article-22-theerthams.json";
+import { formatBlogDate, getPost, isIsoDate, posts, readingMinutes, relatedPosts, theerthamsSlug } from "@/lib/blog";
 import { articleGraph, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -29,15 +33,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
+  const dated = isIsoDate(post.date);
   return pageMeta({
-    title: post.title,
+    title: post.metaTitle ?? post.title,
+    absolute: Boolean(post.metaTitle),
     description: post.description,
     path: `/blog/${post.slug}`,
-    image: post.image ? { url: post.image.src, alt: post.image.alt } : undefined,
-    article: {
-      publishedTime: `${post.date}T00:00:00+05:30`,
-      modifiedTime: `${post.updated ?? post.date}T00:00:00+05:30`,
-    },
+    image: post.image && !post.image.src.includes("{{") ? { url: post.image.src, alt: post.image.alt } : undefined,
+    article: dated
+      ? {
+          publishedTime: `${post.date}T00:00:00+05:30`,
+          modifiedTime: `${post.updated ?? post.date}T00:00:00+05:30`,
+        }
+      : true,
   });
 }
 
@@ -51,7 +59,8 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={articleGraph(post)} />
+      <JsonLd data={post.slug === theerthamsSlug ? articleSchema : articleGraph(post)} />
+      {post.slug === theerthamsSlug ? <JsonLd data={faqPageGraph(theerthamsFaqs)} /> : null}
       <article>
         <header className="border-b border-line bg-paper">
           <Container className="py-14 md:py-20">
@@ -63,10 +72,14 @@ export default async function BlogPostPage({ params }: Props) {
             />
             <p className="eyebrow text-terracotta-deep">From SHA Stays in Rameswaram</p>
             <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-[1.05] text-forest md:text-6xl">{post.title}</h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{post.description}</p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{post.lead ?? post.description}</p>
             <p className="mt-6 text-sm text-muted">
-              <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
-              {post.updated && post.updated !== post.date ? (
+              {isIsoDate(post.date) ? (
+                <time dateTime={post.date}>{formatBlogDate(post.date)}</time>
+              ) : (
+                <span>{post.date}</span>
+              )}
+              {post.updated && post.updated !== post.date && isIsoDate(post.updated) ? (
                 <>
                   {" · Updated "}
                   <time dateTime={post.updated}>{formatBlogDate(post.updated)}</time>
@@ -81,7 +94,7 @@ export default async function BlogPostPage({ params }: Props) {
             </p>
           </Container>
         </header>
-        {post.image ? (
+        {post.image && !post.image.src.includes("{{") ? (
           <Container className="pt-10 md:pt-14">
             <div className="relative aspect-[16/9] overflow-hidden rounded-panel bg-sand">
               <Image
@@ -93,9 +106,13 @@ export default async function BlogPostPage({ params }: Props) {
                 sizes="(min-width: 1152px) 1088px, 100vw"
               />
             </div>
+            {post.image.credit ? <p className="mt-3 text-sm text-muted">{post.image.credit}</p> : null}
           </Container>
         ) : null}
         <Container className="max-w-3xl py-12 md:py-16">
+          {post.slug === theerthamsSlug ? (
+            <TheerthamsArticle />
+          ) : (
           <div className="space-y-5 text-lg leading-relaxed text-charcoal/85">
             {post.blocks.map((block, index) => {
               if (block.type === "h2") {
@@ -117,6 +134,7 @@ export default async function BlogPostPage({ params }: Props) {
               return <p key={index}>{block.text}</p>;
             })}
           </div>
+          )}
         </Container>
       </article>
       {others.length > 0 ? (

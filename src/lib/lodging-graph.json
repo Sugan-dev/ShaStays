@@ -1,0 +1,216 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://shastays.com/#website",
+      "url": "https://shastays.com",
+      "name": "SHA Stays",
+      "description": "SHA Stays is a six-room, garden-view stay on NH 87, Rameswaram, with AC family rooms and free, secured on-site parking. Under 500 m from the Dr. A.P.J. Abdul Kalam Memorial; about 5 km by road from Ramanathaswamy Temple.",
+      "inLanguage": "en-IN",
+      "publisher": {
+        "@id": "https://shastays.com/#lodging"
+      }
+    },
+    {
+      "@type": "LodgingBusiness",
+      "@id": "https://shastays.com/#lodging",
+      "name": "SHA Stays",
+      "description": "SHA Stays is a six-room, garden-view stay on NH 87, Rameswaram, with AC family rooms and free, secured on-site parking. Under 500 m from the Dr. A.P.J. Abdul Kalam Memorial; about 5 km by road from Ramanathaswamy Temple.",
+      "slogan": "Stay Beyond Ordinary.",
+      "url": "https://shastays.com",
+      "logo": "https://shastays.com/images/logo.png",
+      "image": [
+        "https://shastays.com/images/hero-banner.jpg",
+        "https://shastays.com/images/gallery/entrance-forecourt-night.webp",
+        "https://shastays.com/images/gallery/walkway-arch-night.webp",
+        "https://shastays.com/images/rooms/king-room.webp",
+        "https://shastays.com/images/rooms/queen-room.webp"
+      ],
+      "sameAs": [
+        "https://www.instagram.com/sha.stays/",
+        "https://www.facebook.com/profile.php?id=61594842353888",
+        "https://www.agoda.com/sha-stays/hotel/rameswaram-in.html",
+        "https://www.booking.com/hotel/in/sha-stays.html",
+        "https://maps.google.com/?cid=16047745359765379535"
+      ],
+      "telephone": "+919345851313",
+      "email": "shastaysrmm@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2 1750 5, Santhiya Nagar, Rameswaram, Near by Dr A P J Abdual Kalam Memorial",
+        "addressLocality": "Rameswaram",
+        "addressRegion": "Tamil Nadu",
+        "postalCode": "623529",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 9.2866697,
+        "longitude": 79.2739736
+      },
+      "hasMap": "https://maps.google.com/?cid=16047745359765379535",
+      "containedInPlace": {
+        "@type": "City",
+        "name": "Rameswaram",
+        "sameAs": "https://en.wikipedia.org/wiki/Rameswaram"
+      },
+      "currenciesAccepted": "INR",
+      "numberOfRooms": 6,
+      "checkinTime": "12:00",
+      "checkoutTime": "11:00",
+      "petsAllowed": false,
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Free parking",
+          "value": true,
+          "description": "Free, secured on-site parking for 4 cars; a mini van fits."
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "CCTV on site",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Air conditioning",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Private bathroom",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Television",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Wi-Fi (shared property-wide)",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Garden view",
+          "value": true
+        }
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+919345851313",
+          "contactType": "reservations",
+          "email": "shastaysrmm@gmail.com",
+          "areaServed": "IN"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+917418143765",
+          "contactType": "reservations",
+          "areaServed": "IN"
+        }
+      ],
+      "containsPlace": [
+        {
+          "@type": "HotelRoom",
+          "@id": "https://shastays.com/rooms/sha-king-room/#room",
+          "name": "SHA King Room",
+          "description": "An air-conditioned room with a king-size bed, 111 to 116 sq ft, with a TV, Wi-Fi (shared property-wide) and a private bathroom. Two rooms (Rooms 1–2). Base 3, max 4 (3 in the bed, up to 4 with an extra bed). The extra bed is subject to availability. Garden view.",
+          "bed": "King-size bed",
+          "occupancy": {
+            "@type": "QuantitativeValue",
+            "maxValue": 4,
+            "unitText": "guests",
+            "description": "Base 3, max 4: 3 in the bed, up to 4 with an extra bed. The extra bed is subject to availability."
+          },
+          "floorSize": {
+            "@type": "QuantitativeValue",
+            "minValue": 111,
+            "maxValue": 116,
+            "unitCode": "FTK"
+          },
+          "url": "https://shastays.com/rooms/sha-king-room/",
+          "image": "https://shastays.com/images/rooms/king-room.webp",
+          "amenityFeature": [
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Air conditioning",
+              "value": true
+            },
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Television",
+              "value": true
+            },
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Private bathroom",
+              "value": true
+            },
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Wi-Fi (shared property-wide)",
+              "value": true
+            },
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Garden view",
+              "value": true
+            }
+          ]
+        },
+        {
+          "@type": "HotelRoom",
+          "@id": "https://shastays.com/rooms/sha-queen-room/#room",
+          "name": "SHA Queen Room",
+          "description": "An air-conditioned room with a queen-size bed, 111 to 116 sq ft, with a TV, Wi-Fi (shared property-wide) and a private bathroom. Four rooms (Rooms 3–6). Base 2, max 3 (2 in the bed, up to 3 with an extra bed). The extra bed is subject to availability. Garden view.",
+          "bed": "Queen-size bed",
+          "occupancy": {
+            "@type": "QuantitativeValue",
+            "maxValue": 3,
+            "unitText": "guests",
+            "description": "Base 2, max 3: 2 in the bed, up to 3 with an extra bed. The extra bed is subject to availability."
+          },
+          "floorSize": {
+            "@type": "QuantitativeValue",
+            "minValue": 111,
+            "maxValue": 116,
+            "unitCode": "FTK"
+          },
+          "url": "https://shastays.com/rooms/sha-queen-room/",
+          "image": "https://shastays.com/images/rooms/queen-room.webp",
+          "amenityFeature": [
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Air conditioning",
+              "value": true
+            },
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Television",
+              "value": true
+            },
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Private bathroom",
+              "value": true
+            },
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Wi-Fi (shared property-wide)",
+              "value": true
+            },
+            {
+              "@type": "LocationFeatureSpecification",
+              "name": "Garden view",
+              "value": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { publishedPosts } from "@/lib/blog";
+import { isIsoDate, publishedPosts } from "@/lib/blog";
 import { galleryGroups, homeGallery, rooms, site } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -46,8 +46,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: `/blog/${post.slug}`,
       priority: 0.5,
       changeFrequency: "yearly" as const,
-      lastModified: new Date(`${post.updated ?? post.date}T00:00:00+05:30`),
-      images: post.image ? [absolute(post.image.src)] : undefined,
+      lastModified: isIsoDate(post.updated ?? post.date)
+        ? new Date(`${post.updated ?? post.date}T00:00:00+05:30`)
+        : lastModified,
+      images: post.image && !post.image.src.includes("{{") ? [absolute(post.image.src)] : undefined,
     })),
     { path: "/contact", priority: 0.7, changeFrequency: "yearly" },
     { path: "/book", priority: 0.9, changeFrequency: "monthly" },

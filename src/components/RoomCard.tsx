@@ -11,11 +11,14 @@ export function RoomCard({
   layout = "stack",
   reverse,
   heading = "h3",
+  detail = false,
 }: {
   room: Room;
   layout?: "stack" | "row";
   reverse?: boolean;
   heading?: "h2" | "h3";
+  /** Longer occupancy line and size, used on /rooms/. */
+  detail?: boolean;
 }) {
   const Title = heading;
   const row = layout === "row";
@@ -42,7 +45,8 @@ export function RoomCard({
       </Link>
       <div className={cx(!row && "mt-6")}>
         <p className="eyebrow text-terracotta-deep">
-          {room.bed} · {room.countLabel}
+          {room.bed} · {room.countDetail}
+          {detail ? ` · AC · ${roomSize.label}` : null}
         </p>
         <Title className="mt-3 font-serif text-4xl text-forest md:text-[2.75rem]">
           <Link href={`/rooms/${room.slug}`} className="hover:text-forest-soft">
@@ -61,7 +65,7 @@ export function RoomCard({
             )}
           </span>
           <span aria-hidden="true">·</span>
-          <span>Sleeps up to {room.maxGuests}</span>
+          <span>{detail ? room.sleepsDetail : room.sleeps}</span>
           <span aria-hidden="true">·</span>
           <span>{roomSize.label}</span>
         </p>
@@ -75,7 +79,7 @@ export function RoomCard({
             href={`/book?room=${room.slug}`}
             className="inline-flex min-h-12 items-center gap-2 font-medium text-forest underline decoration-transparent underline-offset-4 transition hover:decoration-current"
           >
-            Check availability
+            Check Availability
             <Icon name="arrow" className="h-4 w-4" />
           </Link>
         </div>

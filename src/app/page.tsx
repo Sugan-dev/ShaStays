@@ -1,7 +1,9 @@
 import { preload } from "react-dom";
 import { JsonLd } from "@/components/JsonLd";
 import { HomePage } from "@/components/HomePage";
-import { faqGraph, pageMeta } from "@/lib/seo";
+import { homeFaqs } from "@/lib/faqs/home";
+import { faqPageGraph } from "@/lib/faq";
+import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -20,7 +22,7 @@ export default function Page() {
 
   return (
     <>
-      <JsonLd data={faqGraph()} />
+      <JsonLd data={faqPageGraph(homeFaqs)} />
       <HomePage />
     </>
   );

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { formatBlogDate, type BlogPost } from "@/lib/blog";
+import { formatBlogDate, isIsoDate, type BlogPost } from "@/lib/blog";
 
 export function BlogCard({ post }: { post: BlogPost }) {
   return (
@@ -19,9 +19,13 @@ export function BlogCard({ post }: { post: BlogPost }) {
           </div>
         ) : null}
         <div className="flex flex-1 flex-col p-7">
-          <time dateTime={post.date} className="text-sm text-muted">
-            {formatBlogDate(post.date)}
-          </time>
+          {isIsoDate(post.date) ? (
+            <time dateTime={post.date} className="text-sm text-muted">
+              {formatBlogDate(post.date)}
+            </time>
+          ) : (
+            <span className="text-sm text-muted">{post.date}</span>
+          )}
           <h2 className="mt-3 font-serif text-3xl leading-tight text-forest">{post.title}</h2>
           <p className="mt-3 flex-1 leading-relaxed text-muted">{post.description}</p>
           <span className="mt-6 inline-flex items-center gap-2 font-medium text-forest">

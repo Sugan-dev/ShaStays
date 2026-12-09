@@ -4,7 +4,7 @@ import { InquiryForm } from "@/components/InquiryForm";
 import { MapPanel } from "@/components/MapPanel";
 import { PageHero } from "@/components/PageHero";
 import Link from "next/link";
-import { contact, languages, site, stayFacts } from "@/lib/site";
+import { contact, lateArrival, site, stayFacts } from "@/lib/site";
 import {
   displayEmail,
   displayWhatsapp,
@@ -21,7 +21,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Contact Us: Phone, WhatsApp & Directions",
   description:
-    "Contact SHA Stays in Rameswaram for rooms, availability and directions. Call, WhatsApp or email a peaceful boutique stay near the Abdul Kalam Memorial.",
+    "Contact SHA Stays in Rameswaram for rooms, availability and directions. Call, WhatsApp or email a six-room stay near the Abdul Kalam Memorial.",
   path: "/contact",
 });
 
@@ -74,10 +74,6 @@ export default function ContactPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="eyebrow text-terracotta-deep">Languages</dt>
-                  <dd className="mt-1 text-lg">We speak {languages.join(" and ")}</dd>
-                </div>
-                <div>
                   <dt className="eyebrow text-terracotta-deep">Check-in / Check-out</dt>
                   <dd className="mt-1 text-lg">
                     {stayFacts
@@ -87,8 +83,8 @@ export default function ContactPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="eyebrow text-terracotta-deep">Reception</dt>
-                  <dd className="mt-1 text-lg">Open 24 hours; late arrivals are welcome</dd>
+                  <dt className="eyebrow text-terracotta-deep">Late arrival</dt>
+                  <dd className="mt-1 text-lg">{lateArrival}</dd>
                 </div>
                 {hasInstagram() ? (
                   <div>
@@ -124,7 +120,7 @@ export default function ContactPage() {
               <p className="mt-3 max-w-xl leading-relaxed text-muted">
                 Book directly with us. Send your dates and number of guests on WhatsApp, by phone or with the form, and we
                 reply with availability and the rate for your dates. An enquiry does not reserve a room until we confirm it;
-                a room booking is confirmed with a 30% advance, paid by UPI or cash. Cancel 7 or more days before check-in
+                a room booking is confirmed with a 30% advance. Cancel 7 or more days before check-in
                 for a full refund of the advance.
                 Travelling as a group?{" "}
                 <Link href="/private-resort" className="text-forest underline underline-offset-4">
@@ -145,8 +141,8 @@ export default function ContactPage() {
           <div>
             <h2 className="font-serif text-4xl leading-[1.05] text-forest md:text-5xl">Find us on the map</h2>
             <p className="mt-4 max-w-md leading-relaxed text-muted">
-              SHA Stays is on NH 87 in Rameswaram, about 200 m from the Dr. A.P.J. Abdul Kalam Memorial and about 5 km
-              from Ramanathaswamy Temple.
+              SHA Stays is on NH 87 in Rameswaram, under 500 m from the Dr. A.P.J. Abdul Kalam Memorial and about 5 km by
+              road from Ramanathaswamy Temple.
             </p>
             <div className="mt-6">
               <ButtonLink href={contact.directionsUrl} variant="forest" external icon="pin">

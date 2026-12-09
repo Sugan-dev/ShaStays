@@ -10,11 +10,11 @@ export function FinalCta() {
           <p className="eyebrow text-sand">SHA Stays · Rameswaram</p>
           <h2 className="mt-4 font-serif text-5xl leading-[1.02] text-white md:text-7xl">Ready for Rameswaram?</h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-sand/90">
-            Choose your room, plan your visit and stay close to the places that matter.
+            Choose your room and plan your visit.
           </p>
           <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
             <ButtonLink href="/book" variant="terracotta">
-              Book Your Stay
+              Check Availability
             </ButtonLink>
             <ButtonLink
               href={whatsappHref(whatsappAvailability)}
@@ -22,7 +22,7 @@ export function FinalCta() {
               external={hasWhatsapp()}
               icon="whatsapp"
             >
-              WhatsApp Us
+              Message Us on WhatsApp
             </ButtonLink>
           </div>
         </div>

@@ -1,12 +1,16 @@
 import { ButtonLink, TextLink } from "@/components/Buttons";
 import { Container } from "@/components/Container";
 import { FinalCta } from "@/components/FinalCta";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { RoomCard } from "@/components/RoomCard";
 import Link from "next/link";
+import { faqPageGraph } from "@/lib/faq";
+import { roomsFaqs } from "@/lib/faqs/rooms";
 import {
-  formatRupees,
+  inEveryRoom,
   mattressNote,
+  parkingLine,
   policies,
   propertyAmenities,
   roomPriceLabel,
@@ -24,31 +28,40 @@ import { AmenityList } from "@/components/AmenityList";
 const comparison: { label: string; value: (room: Room) => string }[] = [
   { label: "Bed", value: (room) => room.bed },
   { label: "Rooms of this type", value: (room) => room.countLabel },
-  { label: "Sleeps", value: (room) => `Up to ${room.maxGuests} guests (with extra mattresses)` },
+  { label: "Sleeps", value: (room) => room.sleepsPlan },
+  { label: "Extra bed", value: () => "Subject to availability" },
   { label: "Room size", value: () => roomSize.label },
   { label: "Price", value: (room) => roomPriceLabel(room.priceFrom) },
   { label: "In the room", value: () => sharedAmenities.map((item) => item.label).join(", ") },
 ];
 
 export const metadata = pageMeta({
-  title: "Rooms in Rameswaram: King & Queen Rooms",
-  description: site.showRoomPrices
-    ? `Rooms in Rameswaram from ${formatRupees(Math.min(...rooms.map((room) => room.priceFrom)))} a night: SHA Queen Rooms sleep 4, SHA King Rooms sleep 5. AC, private bathroom, Wi-Fi, power backup and 24-hour CCTV.`
-    : "Rooms in Rameswaram: SHA Queen Rooms sleep 4, SHA King Rooms sleep 5. The rate is confirmed when you enquire. AC, private bathroom, Wi-Fi, power backup and 24-hour CCTV.",
+  title: "Family Rooms in Rameswaram with AC and Parking",
+  description:
+    "Family rooms in Rameswaram at SHA Stays. AC rooms and easy on-site parking on NH 87, under 500 m from the Abdul Kalam Memorial. Enquire to book.",
   path: "/rooms",
 });
 
 export default function RoomsPage() {
   return (
     <>
-      <PageHero eyebrow="Six rooms at SHA Stays" title="Rooms in Rameswaram" crumb="Rooms" path="/rooms">
-        Two SHA King Rooms and four SHA Queen Rooms: calm, clean and thoughtfully kept, with a peaceful place to rest after a day exploring Rameswaram.
+      <JsonLd data={faqPageGraph(roomsFaqs)} />
+      <PageHero eyebrow="Six rooms at SHA Stays" title="Family rooms in Rameswaram" crumb="Rooms" path="/rooms">
+        <p>
+          SHA Stays has six AC rooms in Rameswaram: two SHA King Rooms (3 in the bed, up to 4 with an extra bed) and four SHA Queen Rooms (2 in the bed, up to 3 with an extra bed). The extra bed is subject to availability.
+        </p>
+        <p className="mt-4">
+          <Link href="/location" className="underline decoration-transparent underline-offset-4 hover:decoration-current">
+            SHA Stays is on NH 87, under 500 m from the Abdul Kalam Memorial and about 5 km by road from Ramanathaswamy Temple (a short drive, not a walk).
+          </Link>
+        </p>
+        <p className="mt-4">{parkingLine}</p>
       </PageHero>
       <section className="py-16 md:py-24">
         <Container className="space-y-20 md:space-y-28">
           {rooms.map((room, index) => (
             <div key={room.slug} className="reveal">
-              <RoomCard room={room} layout="row" reverse={index % 2 === 1} heading="h2" />
+              <RoomCard room={room} layout="row" reverse={index % 2 === 1} heading="h2" detail />
             </div>
           ))}
         </Container>
@@ -102,7 +115,7 @@ export default function RoomsPage() {
         <Container className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="rounded-panel border border-line bg-paper p-7 md:p-10">
             <h2 className="font-serif text-3xl text-forest md:text-4xl">In every room</h2>
-            <AmenityList amenities={sharedAmenities} className="mt-6" />
+            <AmenityList amenities={inEveryRoom} className="mt-6" />
             <h3 className="mt-8 font-serif text-2xl text-forest">Around the property</h3>
             <AmenityList amenities={propertyAmenities} className="mt-4" />
             <p className="mt-8 max-w-xl text-sm leading-relaxed text-muted">{mattressNote}</p>
@@ -132,13 +145,36 @@ export default function RoomsPage() {
               </ButtonLink>
             </div>
             <div className="mt-8 border-t border-white/10 pt-6">
-              <p className="text-sm leading-relaxed text-sand/90">Travelling as a family or group of up to 21?</p>
+              <p className="text-sm leading-relaxed text-sand/90">
+                Travelling as a group of 15 to 21 guests? Book all six rooms as a private group stay.
+              </p>
               <div className="mt-2">
                 <TextLink href="/private-resort" light>
-                  Book all six rooms as a private group stay
+                  Enquire About Group Stays
                 </TextLink>
               </div>
             </div>
+          </div>
+        </Container>
+      </section>
+      <section className="pb-20 md:pb-28" id="faq">
+        <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <h2 className="font-serif text-4xl text-forest md:text-6xl">Before you book</h2>
+            <p className="mt-4 leading-relaxed text-muted">Practical answers about the rooms.</p>
+          </div>
+          <div className="divide-y divide-line border-y border-line">
+            {roomsFaqs.map((item) => (
+              <details key={item.question} className="group">
+                <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-6 py-4 text-left font-medium text-charcoal">
+                  {item.question}
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-lg text-forest transition group-open:rotate-45" aria-hidden="true">
+                    +
+                  </span>
+                </summary>
+                <p className="max-w-xl pb-5 leading-relaxed text-muted">{item.answer}</p>
+              </details>
+            ))}
           </div>
         </Container>
       </section>

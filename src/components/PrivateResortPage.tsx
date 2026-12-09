@@ -6,13 +6,13 @@ import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { LazyImage } from "@/components/LazyImage";
 import { PrivateStayForm } from "@/components/PrivateStayForm";
+import { faqPageGraph } from "@/lib/faq";
+import { privateFaqs } from "@/lib/faqs/private-resort";
 import { hasWhatsapp, whatsappHref, whatsappPrivateStay, cx } from "@/lib/links";
-import { mattressNote, maxGroupSize } from "@/lib/site";
+import { lateArrival, roomSize, rooms } from "@/lib/site";
 import {
-  privateAddOns,
   privateAudiences,
   privateBenefits,
-  privateFaqs,
   privateFit,
   privateGallery,
   privateHero,
@@ -27,29 +27,20 @@ import {
 
 const eyebrow = "eyebrow text-terracotta-deep";
 
-const faqGraph = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: privateFaqs.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: { "@type": "Answer", text: item.answer },
-  })),
-};
-
 export function PrivateResortPage() {
   return (
     <>
-      <JsonLd data={faqGraph} />
+      <JsonLd data={faqPageGraph(privateFaqs)} />
       <Hero />
       <Concept />
       <Audiences />
       <Inclusions />
+      <RoomsTable />
       <Story />
       <Steps />
+      <Arrival />
       <Capacity />
       <Packages />
-      <AddOns />
       <Explore />
       <Gallery />
       <Fit />
@@ -83,7 +74,7 @@ function Hero() {
         <div className="rise">
           <Breadcrumbs tone="light" items={[{ name: "Private Stay", path: "/private-resort" }]} />
         </div>
-        <h1 className="rise eyebrow text-sand">Private group stay in Rameswaram</h1>
+        <h1 className="rise eyebrow text-sand">Private group stay in Rameswaram: all 6 rooms for your group</h1>
         <p className="rise rise-delay-1 mt-5 max-w-4xl font-serif text-[clamp(2.9rem,6.4vw,5.75rem)] leading-[0.95] text-white [text-shadow:0_2px_24px_rgba(8,20,17,0.55)]">
           Your Group.
           <br />
@@ -92,16 +83,16 @@ function Hero() {
           Your SHA.
         </p>
         <p className="rise rise-delay-2 mt-6 max-w-xl text-lg leading-relaxed text-white">
-          Travelling to Rameswaram with family, friends or a group? Book the entire SHA Stays property exclusively for yourselves.
+          One group can book all 6 rooms at SHA Stays, Rameswaram, for 15 to 21 guests. The property is reserved exclusively for your group. Price on enquiry; an enquiry does not reserve the property.
         </p>
         <div className="rise rise-delay-3 mt-8 flex flex-wrap gap-3">
-          <ButtonLink href="#quote">Plan Your Group Stay</ButtonLink>
+          <ButtonLink href="#quote">Enquire About Group Stays</ButtonLink>
           <ButtonLink href={whatsappHref(whatsappPrivateStay)} variant="ghost" external={hasWhatsapp()} icon="whatsapp">
-            WhatsApp Us
+            Message Us on WhatsApp
           </ButtonLink>
         </div>
         <p className="mt-8 max-w-xl text-sm leading-relaxed text-white/90">
-          For groups arriving together by car, 15–21 seater van, Tempo Traveller or several vehicles.
+          For groups arriving together by car, or in a mini van.
         </p>
       </Container>
     </section>
@@ -162,7 +153,7 @@ function Audiences() {
             Coming to Rameswaram as a group?
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted">
-            Whether you&apos;re travelling in a Tempo Traveller, mini bus, van or multiple cars, SHA Stays gives your entire group one private place to stay.
+            Whether you travel by car or in a mini van, SHA Stays gives your entire group one private place to stay.
           </p>
         </div>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -205,6 +196,54 @@ function Inclusions() {
             </article>
           ))}
         </div>
+      </Container>
+    </section>
+  );
+}
+
+function RoomsTable() {
+  const [king, queen] = rooms;
+  const rows = [
+    { name: king.name, href: `/rooms/${king.slug}`, count: "2 (Rooms 1–2)", sleeps: king.sleepsPlan },
+    { name: queen.name, href: `/rooms/${queen.slug}`, count: "4 (Rooms 3–6)", sleeps: queen.sleepsPlan },
+    { name: "Whole property", href: "", count: "All 6 rooms", sleeps: "Groups of 15 to 21 guests" },
+  ];
+  return (
+    <section className="py-20 md:py-28">
+      <Container>
+        <h2 className="font-serif text-4xl leading-[1.05] text-forest md:text-6xl">Rooms and sleeping arrangements</h2>
+        <div className="mt-8 min-w-0 max-w-full overflow-x-auto overscroll-x-contain contain-paint rounded-panel border border-line">
+          <table className="w-full min-w-[32rem] text-left text-sm">
+            <caption className="sr-only">How the six rooms sleep a group</caption>
+            <thead>
+              <tr className="border-b border-line">
+                <th scope="col" className="p-4 font-medium text-muted md:px-6">Room type</th>
+                <th scope="col" className="p-4 font-medium text-muted md:px-6">Rooms</th>
+                <th scope="col" className="p-4 font-medium text-muted md:px-6">Sleeps</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {rows.map((row) => (
+                <tr key={row.name}>
+                  <th scope="row" className="p-4 font-medium text-charcoal md:px-6">
+                    {row.href ? (
+                      <Link href={row.href} className="underline decoration-transparent underline-offset-4 hover:decoration-current">
+                        {row.name}
+                      </Link>
+                    ) : (
+                      row.name
+                    )}
+                  </th>
+                  <td className="p-4 text-muted md:px-6">{row.count}</td>
+                  <td className="p-4 text-muted md:px-6">{row.sleeps}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
+          Extra beds are subject to availability. Every room has AC, a TV, Wi-Fi (shared property-wide) and a private bathroom, {roomSize.label}.
+        </p>
       </Container>
     </section>
   );
@@ -274,6 +313,19 @@ function Steps() {
   );
 }
 
+function Arrival() {
+  return (
+    <section className="border-y border-line bg-paper py-16 md:py-20">
+      <Container className="max-w-3xl">
+        <h2 className="font-serif text-4xl leading-[1.05] text-forest md:text-5xl">Arrival and check-in</h2>
+        <p className="mt-5 text-lg leading-relaxed text-muted">
+          Check-in is 12 pm and check-out is 11 am. {lateArrival}
+        </p>
+      </Container>
+    </section>
+  );
+}
+
 function Capacity() {
   return (
     <section className="bg-forest py-20 text-ivory md:py-28">
@@ -290,7 +342,7 @@ function Capacity() {
           Ideal for Small & Medium Groups
         </h2>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-sand/90">
-          The property has 6 rooms and sleeps groups of up to {maxGroupSize} guests, using extra mattresses where needed. Contact us with your group size and we&apos;ll recommend the best arrangement.
+          The property has 6 rooms and suits groups of 15 to 21 guests. Extra beds are subject to availability. Tell us your group size when you enquire and we&apos;ll suggest a suitable arrangement.
         </p>
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
           <TextLink href="/rooms" light>
@@ -312,10 +364,10 @@ function Packages() {
         <div className="max-w-2xl">
           <p className={eyebrow}>Group stay in Rameswaram</p>
           <h2 className="mt-3 font-serif text-4xl leading-[1.05] text-forest md:text-6xl">
-            One Package. The Whole Place.
+            One Private Stay. The Whole Place.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted">
-            Tell us your travel date, group size and vehicle type, and we&apos;ll send a personalised quote for the entire property.
+            Tell us your travel date, group size and vehicle type, and we&apos;ll send a quote for the entire property.
           </p>
         </div>
         <article className="mt-12 grid gap-10 rounded-panel bg-forest p-7 text-ivory shadow-lift md:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:p-12">
@@ -329,7 +381,7 @@ function Packages() {
                 {privatePackage.cta}
               </ButtonLink>
               <ButtonLink href={whatsappHref(whatsappPrivateStay)} variant="ghost" external={hasWhatsapp()} icon="whatsapp">
-                WhatsApp Us
+                Message Us on WhatsApp
               </ButtonLink>
             </div>
           </div>
@@ -342,34 +394,9 @@ function Packages() {
             ))}
           </ul>
         </article>
-        <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted">{mattressNote}</p>
-      </Container>
-    </section>
-  );
-}
-
-function AddOns() {
-  return (
-    <section className="bg-sand/45 py-20 md:py-28">
-      <Container>
-        <div className="max-w-2xl">
-          <p className={eyebrow}>Optional, and confirmed with your quote</p>
-          <h2 className="mt-3 font-serif text-4xl leading-[1.05] text-forest md:text-6xl">
-            Make Your Group Stay Easier
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted">
-            These can be added when we plan your stay. Nothing here is included unless we confirm it for your dates.
-          </p>
-        </div>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {privateAddOns.map((item) => (
-            <article key={item.title} className="rounded-card bg-paper p-7 ring-1 ring-black/5">
-              <p className="text-xs font-medium tracking-[0.16em] text-terracotta-deep uppercase">On request</p>
-              <h3 className="mt-4 font-serif text-3xl text-forest">{item.title}</h3>
-              <p className="mt-3 leading-relaxed text-muted">{item.text}</p>
-            </article>
-          ))}
-        </div>
+        <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted">
+          Extra mattresses are available on request, subject to availability.
+        </p>
       </Container>
     </section>
   );
@@ -557,11 +584,11 @@ function Closing() {
             Get My Private Group Quote
           </ButtonLink>
           <ButtonLink href={whatsappHref(whatsappPrivateStay)} variant="ghost" external={hasWhatsapp()} icon="whatsapp">
-            WhatsApp Us
+            Message Us on WhatsApp
           </ButtonLink>
         </div>
         <p className="mt-6 max-w-xl text-sm leading-relaxed text-sand/90">
-          We&apos;ll get back to you with availability and a personalised package.
+          We&apos;ll get back to you with availability and a quote for the entire property.
         </p>
       </Container>
     </section>
@@ -576,13 +603,13 @@ function Quote() {
           <p className={eyebrow}>Group enquiry</p>
           <h2 className="mt-3 font-serif text-4xl leading-[1.05] text-forest md:text-5xl">Request Your Private Stay Quote</h2>
           <p className="mt-5 text-lg leading-relaxed text-muted">
-            Share your travel date, group size and vehicle type. We&apos;ll reply with availability and a package for the entire property.
+            Share your travel date, group size and vehicle type. We&apos;ll reply with availability and a price for the entire property.
           </p>
           <ul className="mt-6 space-y-2 text-sm leading-relaxed text-muted">
-            <li>Check-in: 12:00 PM</li>
-            <li>Check-out: 11:00 AM</li>
+            <li>Check-in: 12 pm</li>
+            <li>Check-out: 11 am</li>
             <li>All 6 rooms, reserved for one group</li>
-            <li>Up to {maxGroupSize} guests</li>
+            <li>15 to 21 guests</li>
           </ul>
         </div>
         <PrivateStayForm />

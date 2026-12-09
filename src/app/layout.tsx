@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { preload } from "react-dom";
 import { Analytics } from "@/components/Analytics";
-import { JsonLd } from "@/components/JsonLd";
 import { MobileActionBar } from "@/components/MobileActionBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { ogImage, siteGraph } from "@/lib/seo";
+import { SiteJsonLd } from "@/components/SiteJsonLd";
+import { ogImage } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -78,7 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="content">{children}</main>
         <SiteFooter />
         <MobileActionBar />
-        <JsonLd data={siteGraph()} />
+        <SiteJsonLd />
         <Analytics />
       </body>
     </html>

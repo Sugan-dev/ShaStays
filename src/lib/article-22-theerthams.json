@@ -1,0 +1,28 @@
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://shastays.com/blog/22-theerthams-of-rameswaram/"
+  },
+  "headline": "22 Theerthams of Rameswaram: List, Order and What to Carry",
+  "description": "A practical guide to the 22 theerthams inside Ramanathaswamy Temple, Rameswaram: list, order, timings and what to carry. Confirm hours before you go.",
+  "inLanguage": "en-IN",
+  "image": "https://shastays.com/images/blog/ramanathaswamy-temple.webp",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Organization",
+    "name": "SHA Stays",
+    "url": "https://shastays.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SHA Stays",
+    "url": "https://shastays.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://shastays.com/images/logo.png"
+    }
+  }
+}

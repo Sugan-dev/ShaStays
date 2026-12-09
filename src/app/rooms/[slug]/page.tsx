@@ -19,6 +19,7 @@ import {
   rooms,
   site,
   stayFacts,
+  whereYouStay,
 } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { cx, hasWhatsapp, whatsappHref, whatsappRoom } from "@/lib/links";
@@ -33,11 +34,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const room = getRoom(slug);
   if (!room) return {};
+  const descriptions: Record<string, string> = {
+    "sha-king-room":
+      "SHA King Room at SHA Stays, Rameswaram: king-size bed, AC, private bathroom and Wi-Fi. Base 3, max 4 (3 in the bed, up to 4 with an extra bed).",
+    "sha-queen-room":
+      "SHA Queen Room at SHA Stays, Rameswaram: queen-size bed, AC, private bathroom and Wi-Fi. Base 2, max 3 (2 in the bed, up to 3 with an extra bed).",
+  };
   return pageMeta({
     title: `${room.name} in Rameswaram`,
-    description: site.showRoomPrices
-      ? `${room.name} at SHA Stays, Rameswaram: from ${formatRupees(room.priceFrom)} a night, sleeps up to ${room.maxGuests}, ${room.bed.toLowerCase()}, AC, private bathroom and Wi-Fi. Near the Abdul Kalam Memorial.`
-      : `${room.name} at SHA Stays, Rameswaram: sleeps up to ${room.maxGuests}, ${room.bed.toLowerCase()}, AC, private bathroom and Wi-Fi. The rate is confirmed when you enquire. Near the Abdul Kalam Memorial.`,
+    description: descriptions[room.slug] ?? `${room.name} at SHA Stays, Rameswaram.`,
     path: `/rooms/${room.slug}`,
   });
 }
@@ -74,17 +79,18 @@ export default async function RoomPage({ params }: Props) {
               ) : (
                 <span className="font-medium text-forest">Price on enquiry</span>
               )}
-              {" · "}Sleeps up to {room.maxGuests} · {roomSize.label}
+              {" · "}
+              {room.sleeps} · {roomSize.label}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={`/book?room=${room.slug}`}>Book Your Stay</ButtonLink>
+              <ButtonLink href={`/book?room=${room.slug}`}>Check Availability</ButtonLink>
               <ButtonLink
                 href={whatsappHref(whatsappRoom(room.name))}
                 variant="outline"
                 external={hasWhatsapp()}
                 icon="whatsapp"
               >
-                WhatsApp Us
+                Message Us on WhatsApp
               </ButtonLink>
             </div>
           </div>
@@ -149,13 +155,9 @@ export default async function RoomPage({ params }: Props) {
             <h3 className="mt-8 font-serif text-2xl text-forest">Around the property</h3>
             <AmenityList amenities={propertyAmenities} className="mt-4 max-w-lg" />
             <p className="mt-8 max-w-xl text-sm leading-relaxed text-muted">{mattressNote}</p>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-              The {room.name} sleeps up to {room.maxGuests} guests using extra mattresses, so it suits couples and families. Tell us your group when you enquire and we&apos;ll arrange the bedding.
-            </p>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">{room.occupancyNote}</p>
             <h2 className="mt-12 font-serif text-3xl text-forest">Where you&apos;ll stay</h2>
-            <p className="mt-3 max-w-xl leading-relaxed text-muted">
-              SHA Stays is on NH 87, about 200 m from the Dr. A.P.J. Abdul Kalam Memorial and about 5 km from Ramanathaswamy Temple, with free parking on site and 24-hour reception.
-            </p>
+            <p className="mt-3 max-w-xl leading-relaxed text-muted">{whereYouStay}</p>
             <div className="mt-5 flex flex-col items-start gap-3">
               <TextLink href="/location">Location and directions</TextLink>
               <TextLink href="/private-resort">Travelling as a group? Book the entire property</TextLink>
@@ -166,7 +168,7 @@ export default async function RoomPage({ params }: Props) {
             <dl className="mt-5 space-y-3">
               {[
                 ...roomFacts(room),
-                { label: "Rooms of this type", value: room.countLabel },
+                { label: "Rooms of this type", value: room.countDetail },
                 ...stayFacts.filter((fact) => fact.label !== "Rooms"),
               ].map((fact) => (
                 <div key={fact.label} className="flex items-baseline justify-between gap-4 border-b border-forest/10 pb-3">
@@ -176,14 +178,14 @@ export default async function RoomPage({ params }: Props) {
               ))}
             </dl>
             <div className="mt-6 flex flex-col gap-3">
-              <ButtonLink href={`/book?room=${room.slug}`}>Book Your Stay</ButtonLink>
+              <ButtonLink href={`/book?room=${room.slug}`}>Check Availability</ButtonLink>
               <ButtonLink
                 href={whatsappHref(whatsappRoom(room.name))}
                 variant="outline"
                 external={hasWhatsapp()}
                 icon="whatsapp"
               >
-                WhatsApp Us
+                Message Us on WhatsApp
               </ButtonLink>
             </div>
           </aside>

@@ -7,9 +7,9 @@ import { pageMeta } from "@/lib/seo";
 import { aboutPhotos, pillars } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "About Our Six-Room Stay in Rameshwaram",
+  title: "About Our Six-Room Stay in Rameswaram",
   description:
-    "SHA Stays is a six-room boutique stay in Rameshwaram near the Abdul Kalam Memorial, created for travellers who want comfort, easy access and a calmer place to rest.",
+    "SHA Stays is a six-room boutique stay in Rameswaram near the Abdul Kalam Memorial, created for travellers who want comfort, easy access and a calmer place to rest.",
   path: "/about",
 });
 
@@ -17,18 +17,18 @@ export default function AboutPage() {
   return (
     <>
       <PageHero eyebrow="Our story" title="About SHA Stays" crumb="About" path="/about">
-        SHA Stays was created with a simple idea: make staying in Rameshwaram comfortable, peaceful and easy.
+        SHA Stays was created with a simple idea: make staying in Rameswaram comfortable, peaceful and easy.
       </PageHero>
       <section className="py-16 md:py-20">
         <Container className="max-w-3xl space-y-5 text-lg leading-relaxed text-charcoal/85">
           <p>
-            Instead of trying to be a large hotel, we chose to create a smaller, more personal stay where guests can slow down, rest well and spend more time experiencing Rameshwaram.
+            Instead of trying to be a large hotel, we chose to create a smaller, more personal stay where guests can slow down, rest well and spend more time experiencing Rameswaram.
           </p>
           <p>
             With six rooms and a convenient location near the Abdul Kalam Memorial, SHA Stays is designed for travellers who value comfort, accessibility and a relaxed atmosphere.
           </p>
           <p className="pt-6 font-serif text-3xl leading-snug text-forest italic md:text-4xl">
-            Come as a traveller. Leave with memories of Rameshwaram.
+            Come as a traveller. Leave with memories of Rameswaram.
           </p>
         </Container>
       </section>

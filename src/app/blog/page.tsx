@@ -8,9 +8,9 @@ import { publishedPosts } from "@/lib/blog";
 import { blogGraph, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Notes from Rameshwaram",
+  title: "Notes from Rameswaram",
   description:
-    "Notes from SHA Stays in Rameshwaram: practical writing about the stay, the neighbourhood and planning a visit. New notes are added here.",
+    "Notes from SHA Stays in Rameswaram: practical writing about the stay, the neighbourhood and planning a visit. New notes are added here.",
   path: "/blog",
 });
 
@@ -20,8 +20,8 @@ export default function BlogPage() {
   return (
     <>
       <JsonLd data={blogGraph()} />
-      <PageHero eyebrow="Journal" title="Notes from Rameshwaram." crumb="Blog" path="/blog">
-        Short notes from SHA Stays about the stay and planning a visit to Rameshwaram.
+      <PageHero eyebrow="Journal" title="Notes from Rameswaram." crumb="Blog" path="/blog">
+        Short notes from SHA Stays about the stay and planning a visit to Rameswaram.
       </PageHero>
       <section className="py-16 md:py-20">
         <Container>
@@ -43,7 +43,7 @@ export default function BlogPage() {
                 </p>
               </div>
               <div className="flex flex-col items-start gap-4 md:items-end">
-                <TextLink href="/rooms">Rooms in Rameshwaram</TextLink>
+                <TextLink href="/rooms">Rooms in Rameswaram</TextLink>
                 <TextLink href="/experience">Places to visit</TextLink>
                 <TextLink href="/location">How to find us</TextLink>
               </div>

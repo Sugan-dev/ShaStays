@@ -8,24 +8,24 @@ How the SHA Stays brand looks and sounds on the website, and the rules for exten
 |---|---|
 | Name | **SHA Stays** (always "SHA" in capitals, "Stays" in title case; never "Sha Stays" or "SHA STAYS" in body copy) |
 | Tagline | **Stay Close. Feel at Home.** |
-| Descriptor | A Peaceful Stay in Rameshwaram |
-| Supporting line | A peaceful boutique stay in Rameshwaram, close to the places that matter. |
+| Descriptor | A Peaceful Stay in Rameswaram |
+| Supporting line | A peaceful boutique stay in Rameswaram, close to the places that matter. |
 | Positioning | A personal, six-room boutique stay — calm, clean and comfortable, near the Abdul Kalam Memorial, with easy highway access. Not a big hotel, not a luxury resort. Two audiences: individual travellers/families booking rooms, and groups (often by car or 15–21 seater van) booking the entire property as a **private stay**. |
 | Room names | **SHA King Room**, **SHA Queen Room** (the "SHA" prefix is part of the name) |
 
 Source of truth for these strings: `site` in `src/lib/site.ts`.
 
 ### Brand pillars
-Peace (a calmer place to stay), Location (convenient for exploring Rameshwaram), Comfort (simple, comfortable, welcoming). Defined as `pillars` in `site.ts`.
+Peace (a calmer place to stay), Location (convenient for exploring Rameswaram), Comfort (simple, comfortable, welcoming). Defined as `pillars` in `site.ts`.
 
 ### Voice and tone
 - **Calm, warm, honest, unhurried.** Short sentences. Plain words. Speak like a host, not a booking engine.
 - Understated claims: "comfortable", "peaceful", "thoughtfully prepared", "kept simple". Avoid superlatives and hype ("luxurious", "world-class", "best"), and avoid words that cheapen the stay ("cheap", "budget", "small rooms", "basic").
 - Say "entire property" or "private stay" for whole-property bookings, never "resort".
 - Never overpromise. Optional extras are "can be discussed" or "subject to availability". Enquiries "do not reserve a room until SHA Stays confirms".
-- Indian/British English spelling: *enquiry, cosy, travellers, personalised, colour*. Use "Rameshwaram" (the alternative spelling "Rameswaram" is mentioned once, as "also spelt Rameswaram", in the Rameshwaram Island text and `llms.txt`).
+- Indian/British English spelling: *enquiry, cosy, travellers, personalised, colour*. Use "Rameswaram". `llms.txt` notes "Rameshwaram" once, as an alternate spelling people search for.
 - Headline style: short, declarative pairs with full stops — "Stay Close. Feel at Home.", "Your Group. Your Stay. Your SHA.", "Comfort, kept simple." Large marketing headings and button labels use Title Case ("Book Your Stay", "WhatsApp Us", "Explore Rooms"); small section headings can be sentence case ("A closer look", "Plan the stay").
-- Name the place and the guest in headings where it reads naturally ("Rooms in Rameshwaram", "Comfortable rooms for couples and families.") — it helps search without sounding like keyword stuffing. Never repeat a phrase just for search.
+- Name the place and the guest in headings where it reads naturally ("Rooms in Rameswaram", "Comfortable rooms for couples and families.") — it helps search without sounding like keyword stuffing. Never repeat a phrase just for search.
 - Prices are only ever "from" rates, written as `From ₹1,800 / night` (use `formatRupees` / `roomPriceLabel` in `site.ts`, Indian digit grouping), and only while `showRoomPrices` is true. When that flag is false, every room rate says "Price on enquiry" and no rupee amount is published. The private stay is always "price on enquiry".
 - Safety and comfort are stated plainly, not dramatised: "Power backup" is a room amenity; "24-hour CCTV" is property-wide (parking and common areas) and must never appear in an in-room list.
 - Factual limits (no beachfront, pool, restaurant, ratings, invented prices…) are listed in `AGENTS.md` → Content rules.
@@ -122,7 +122,7 @@ When adding UI, use tokens (`bg-forest-deep/80`, `shadow-soft`, `rounded-card`) 
 - Only the weights above exist. Don't use `font-bold`/`font-light` etc. on serif headings; they will be synthesised by the browser.
 
 ### Type scale and patterns
-- **Hero headline:** `font-serif`, fluid `text-[clamp(3.1rem,8vw,6.75rem)]`, `leading-[0.92]`, white. On the home and private-stay heroes this big tagline is a `<p>`; the small `eyebrow` line above it ("Rooms & family stays in Rameshwaram", "Private group stay in Rameshwaram") is the page's H1. Keep the visual hierarchy, keep the semantic one.
+- **Hero headline:** `font-serif`, fluid `text-[clamp(3.1rem,8vw,6.75rem)]`, `leading-[0.92]`, white. On the home and private-stay heroes this big tagline is a `<p>`; the small `eyebrow` line above it ("Rooms & family stays in Rameswaram", "Private group stay in Rameswaram") is the page's H1. Keep the visual hierarchy, keep the semantic one.
 - **Page H1:** `font-serif text-5xl md:text-7xl leading-[1.02] text-forest`.
 - **Section H2:** use `SectionIntro` — `font-serif text-[2.4rem] md:text-6xl leading-[1.04] text-forest`, sentence case with a full stop ("Comfortable rooms for couples and families.").
 - **Eyebrow label** (above most headings): the `eyebrow` utility (`text-xs font-medium uppercase tracking-[0.22em]`) plus a colour: `text-terracotta-deep` on light, `text-sand` on dark.
@@ -154,7 +154,7 @@ When adding UI, use tokens (`bg-forest-deep/80`, `shadow-soft`, `rounded-card`) 
 ## Imagery
 
 - Property photos must be **real photos of SHA Stays** (rooms, garden, walkway, night lighting, the sugar gliders). Warm, natural, honest; no stock photos passed off as the property.
-- Landmark photos (temple, Kalam Memorial, Pamban Bridge, Dhanushkodi) come from Wikimedia Commons with credits in the footer, and are labelled as showing Rameshwaram, not the stay.
+- Landmark photos (temple, Kalam Memorial, Pamban Bridge, Dhanushkodi) come from Wikimedia Commons with credits in the footer, and are labelled as showing Rameswaram, not the stay.
 - The hero image is the garden entrance and walkway — the brand's signature visual.
 - Write factual, specific `alt` text.
 - Technical pipeline (sizes, formats, `npm run images`): see `AGENTS.md` → Images.

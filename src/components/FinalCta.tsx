@@ -7,8 +7,8 @@ export function FinalCta() {
     <section className="bg-forest text-ivory">
       <Container className="py-20 md:py-28">
         <div className="reveal max-w-3xl">
-          <p className="eyebrow text-sand">SHA Stays · Rameshwaram</p>
-          <h2 className="mt-4 font-serif text-5xl leading-[1.02] text-white md:text-7xl">Ready for Rameshwaram?</h2>
+          <p className="eyebrow text-sand">SHA Stays · Rameswaram</p>
+          <h2 className="mt-4 font-serif text-5xl leading-[1.02] text-white md:text-7xl">Ready for Rameswaram?</h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-sand/90">
             Choose your room, plan your visit and stay close to the places that matter.
           </p>

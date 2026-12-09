@@ -29,7 +29,7 @@ export function SiteFooter() {
         <div className="md:col-span-5">
           <Logo tone="ivory" />
           <p className="mt-6 max-w-sm font-serif text-4xl leading-tight text-ivory">{site.tagline}</p>
-          <p className="mt-3 text-sm text-sand/80">Boutique stay · Rameshwaram, Tamil Nadu</p>
+          <p className="mt-3 text-sm text-sand/80">Boutique stay · Rameswaram, Tamil Nadu</p>
           <div className="mt-7">
             <ButtonLink href="/book" variant="terracotta">
               Book Your Stay
@@ -126,7 +126,7 @@ export function SiteFooter() {
         </div>
       </Container>
       <Container className="border-t border-white/10 py-6">
-        <p className="text-xs text-sand">© {year} SHA Stays, Rameshwaram. All rights reserved.</p>
+        <p className="text-xs text-sand">© {year} SHA Stays, Rameswaram. All rights reserved.</p>
         <p className="mt-3 max-w-4xl text-xs leading-relaxed text-sand/80">
           Landmark photographs via Wikimedia Commons:{" "}
           {photoCredits.map((credit, index) => (
@@ -142,7 +142,7 @@ export function SiteFooter() {
               )
             </span>
           ))}
-          . These pictures show Rameshwaram, not the rooms of SHA Stays.
+          . These pictures show Rameswaram, not the rooms of SHA Stays.
         </p>
       </Container>
     </footer>

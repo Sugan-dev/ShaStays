@@ -6,7 +6,7 @@ export function MapPanel() {
     <div>
       <div className="overflow-hidden rounded-panel border border-line bg-sand shadow-soft">
         <iframe
-          title="Map showing SHA Stays near the Dr. A.P.J. Abdul Kalam Memorial in Rameshwaram"
+          title="Map showing SHA Stays near the Dr. A.P.J. Abdul Kalam Memorial in Rameswaram"
           src={contact.mapEmbedUrl}
           className="h-[380px] w-full md:h-[460px]"
           loading="lazy"

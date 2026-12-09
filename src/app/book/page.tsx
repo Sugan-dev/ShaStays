@@ -8,17 +8,17 @@ import { pageMeta } from "@/lib/seo";
 import { hasWhatsapp, whatsappAvailability, whatsappHref } from "@/lib/links";
 
 export const metadata = pageMeta({
-  title: "Book a Room in Rameshwaram",
+  title: "Book a Room in Rameswaram",
   description:
-    "Check room availability at SHA Stays in Rameshwaram, near the Abdul Kalam Memorial and about 5 km from Ramanathaswamy Temple. Enquire directly on WhatsApp.",
+    "Check room availability at SHA Stays in Rameswaram, near the Abdul Kalam Memorial and about 5 km from Ramanathaswamy Temple. Enquire directly on WhatsApp.",
   path: "/book",
 });
 
 export default function BookPage() {
   return (
     <>
-      <PageHero eyebrow="Direct booking" title="Book Your Stay in Rameshwaram" crumb="Book" path="/book">
-        SHA Stays is your peaceful boutique stay in Rameshwaram — close to the places you came to discover, and comfortable enough to feel at home.
+      <PageHero eyebrow="Direct booking" title="Book Your Stay in Rameswaram" crumb="Book" path="/book">
+        SHA Stays is your peaceful boutique stay in Rameswaram — close to the places you came to discover, and comfortable enough to feel at home.
       </PageHero>
       <section className="py-16 md:py-20">
         <Container className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">

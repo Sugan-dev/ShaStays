@@ -61,7 +61,7 @@ export default async function BlogPostPage({ params }: Props) {
                 { name: post.title, path: `/blog/${post.slug}` },
               ]}
             />
-            <p className="eyebrow text-terracotta-deep">From SHA Stays in Rameshwaram</p>
+            <p className="eyebrow text-terracotta-deep">From SHA Stays in Rameswaram</p>
             <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-[1.05] text-forest md:text-6xl">{post.title}</h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{post.description}</p>
             <p className="mt-6 text-sm text-muted">

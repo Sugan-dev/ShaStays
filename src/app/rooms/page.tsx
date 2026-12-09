@@ -31,18 +31,18 @@ const comparison: { label: string; value: (room: Room) => string }[] = [
 ];
 
 export const metadata = pageMeta({
-  title: "Rooms in Rameshwaram: King & Queen Rooms",
+  title: "Rooms in Rameswaram: King & Queen Rooms",
   description: site.showRoomPrices
-    ? `Rooms in Rameshwaram from ${formatRupees(Math.min(...rooms.map((room) => room.priceFrom)))} a night: SHA Queen Rooms sleep 4, SHA King Rooms sleep 5. AC, private bathroom, Wi-Fi, power backup and 24-hour CCTV.`
-    : "Rooms in Rameshwaram: SHA Queen Rooms sleep 4, SHA King Rooms sleep 5. The rate is confirmed when you enquire. AC, private bathroom, Wi-Fi, power backup and 24-hour CCTV.",
+    ? `Rooms in Rameswaram from ${formatRupees(Math.min(...rooms.map((room) => room.priceFrom)))} a night: SHA Queen Rooms sleep 4, SHA King Rooms sleep 5. AC, private bathroom, Wi-Fi, power backup and 24-hour CCTV.`
+    : "Rooms in Rameswaram: SHA Queen Rooms sleep 4, SHA King Rooms sleep 5. The rate is confirmed when you enquire. AC, private bathroom, Wi-Fi, power backup and 24-hour CCTV.",
   path: "/rooms",
 });
 
 export default function RoomsPage() {
   return (
     <>
-      <PageHero eyebrow="Six rooms at SHA Stays" title="Rooms in Rameshwaram" crumb="Rooms" path="/rooms">
-        Two SHA King Rooms and four SHA Queen Rooms: calm, clean and thoughtfully kept, with a peaceful place to rest after a day exploring Rameshwaram.
+      <PageHero eyebrow="Six rooms at SHA Stays" title="Rooms in Rameswaram" crumb="Rooms" path="/rooms">
+        Two SHA King Rooms and four SHA Queen Rooms: calm, clean and thoughtfully kept, with a peaceful place to rest after a day exploring Rameswaram.
       </PageHero>
       <section className="py-16 md:py-24">
         <Container className="space-y-20 md:space-y-28">

@@ -9,12 +9,12 @@ import type { IconName } from "@/components/Icon";
 
 export const site = {
   name: "SHA Stays",
-  descriptor: "A Peaceful Stay in Rameshwaram",
+  descriptor: "A Peaceful Stay in Rameswaram",
   tagline: "Stay Close. Feel at Home.",
-  supporting: "A peaceful boutique stay in Rameshwaram, close to the places that matter.",
+  supporting: "A peaceful boutique stay in Rameswaram, close to the places that matter.",
   url: "https://shastays.com",
   locale: "en_IN",
-  title: "SHA Stays Rameswaram | Rooms & Family Stay in Rameshwaram",
+  title: "SHA Stays Rameswaram | Rooms & Family Stay in Rameswaram",
   description:
     "SHA Stays Rameswaram: six rooms for families, pilgrims and road-trip travellers, about 200 m from the Abdul Kalam Memorial and 5 km from Ramanathaswamy Temple.",
   /**
@@ -101,7 +101,7 @@ const ccBySa4 = {
 export const photos = {
   kalam: {
     src: "/images/kalam.webp",
-    alt: "Dr. A.P.J. Abdul Kalam Memorial in Rameshwaram, a sandstone building with a dome and palm trees",
+    alt: "Dr. A.P.J. Abdul Kalam Memorial in Rameswaram, a sandstone building with a dome and palm trees",
     fit: "object-[center_40%]",
     credit: {
       title: "Abdul Kalam Memorial",
@@ -114,7 +114,7 @@ export const photos = {
   },
   corridor: {
     src: "/images/temple-corridor.webp",
-    alt: "The long painted corridor of Ramanathaswamy Temple in Rameshwaram",
+    alt: "The long painted corridor of Ramanathaswamy Temple in Rameswaram",
     fit: "object-center",
     credit: {
       title: "Ramanathaswamy Temple corridor",
@@ -127,7 +127,7 @@ export const photos = {
   },
   gopuram: {
     src: "/images/temple-gopuram.webp",
-    alt: "The gopuram of Ramanathaswamy Temple rising above the street in Rameshwaram",
+    alt: "The gopuram of Ramanathaswamy Temple rising above the street in Rameswaram",
     fit: "object-top",
     credit: {
       title: "Ramanathaswamy Temple",
@@ -139,7 +139,7 @@ export const photos = {
   },
   pamban: {
     src: "/images/pamban.webp",
-    alt: "The Pamban rail bridge opening over the sea between the mainland and Rameshwaram Island",
+    alt: "The Pamban rail bridge opening over the sea between the mainland and Rameswaram Island",
     fit: "object-[center_70%]",
     credit: {
       title: "Pamban Bridge",
@@ -151,7 +151,7 @@ export const photos = {
   },
   dhanushkodi: {
     src: "/images/dhanushkodi.webp",
-    alt: "The sea and a narrow spit of land at Dhanushkodi, on the eastern edge of Rameshwaram Island",
+    alt: "The sea and a narrow spit of land at Dhanushkodi, on the eastern edge of Rameswaram Island",
     fit: "object-center",
     credit: {
       title: "Dhanushkodi",
@@ -165,7 +165,7 @@ export const photos = {
 export const hero = propertyPhotos.exterior
   ? {
       src: propertyPhotos.exterior,
-      alt: "The garden entrance and walkway of SHA Stays in Rameshwaram",
+      alt: "The garden entrance and walkway of SHA Stays in Rameswaram",
       fit: "object-center",
       caption: "",
     }
@@ -180,7 +180,7 @@ export const nav = [
   { href: "/", label: "Home" },
   { href: "/rooms", label: "Rooms" },
   { href: "/private-resort", label: "Private Stay" },
-  { href: "/experience", label: "Rameshwaram" },
+  { href: "/experience", label: "Rameswaram" },
   { href: "/gallery", label: "Gallery" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
@@ -189,7 +189,7 @@ export const nav = [
 export const footerNav = [
   { href: "/rooms", label: "Rooms" },
   { href: "/private-resort", label: "Private Stay" },
-  { href: "/experience", label: "Rameshwaram" },
+  { href: "/experience", label: "Rameswaram" },
   { href: "/gallery", label: "Gallery" },
   { href: "/blog", label: "Blog" },
   { href: "/location", label: "Location" },
@@ -419,7 +419,7 @@ export type Place = {
   short?: string;
   /** Only verified distances. */
   distance?: string;
-  /** Longer guide text for the Rameshwaram page. Well-documented facts only. */
+  /** Longer guide text for the Rameswaram page. Well-documented facts only. */
   details?: string;
   photo?: Photo;
 };
@@ -429,8 +429,8 @@ export const places: Place[] = [
     slug: "ramanathaswamy-temple",
     name: "Ramanathaswamy Temple",
     description:
-      "One of India's most revered pilgrimage destinations and the spiritual heart of Rameshwaram.",
-    short: "The spiritual heart of Rameshwaram.",
+      "One of India's most revered pilgrimage destinations and the spiritual heart of Rameswaram.",
+    short: "The spiritual heart of Rameswaram.",
     distance: "About 5 km away",
     details:
       "One of the twelve Jyotirlingas and a Char Dham pilgrimage site, the temple is known for its long pillared corridors. Many pilgrims bathe in the sea at Agni Theertham and then in the sacred wells inside the temple before darshan. The temple is about 5 km from SHA Stays by road, so plan to drive rather than walk, and check timings and dress customs before you go.",
@@ -444,17 +444,17 @@ export const places: Place[] = [
     short: "A meaningful stop, about 200 m from SHA Stays.",
     distance: "About 200 m away",
     details:
-      "Built by DRDO and opened in 2017, the memorial honours Dr. Kalam, who was born in Rameshwaram, with exhibits on his life and work. It is about 200 m from SHA Stays, a short walk, which makes it an easy visit on the day you arrive or the morning you leave.",
+      "Built by DRDO and opened in 2017, the memorial honours Dr. Kalam, who was born in Rameswaram, with exhibits on his life and work. It is about 200 m from SHA Stays, a short walk, which makes it an easy visit on the day you arrive or the morning you leave.",
     photo: photos.kalam,
   },
   {
     slug: "pamban-bridge",
     name: "Pamban Bridge",
     description:
-      "Witness one of India's most iconic railway and engineering landmarks connecting the mainland with Rameshwaram Island.",
+      "Witness one of India's most iconic railway and engineering landmarks connecting the mainland with Rameswaram Island.",
     short: "An iconic bridge over the sea to the island.",
     details:
-      "The Pamban bridges join the island to the mainland at Mandapam. The original rail bridge, opened in 1914, was India's first sea bridge; a new vertical-lift rail bridge now stands beside it, alongside the road bridge you drive across to reach Rameshwaram.",
+      "The Pamban bridges join the island to the mainland at Mandapam. The original rail bridge, opened in 1914, was India's first sea bridge; a new vertical-lift rail bridge now stands beside it, alongside the road bridge you drive across to reach Rameswaram.",
     photo: photos.pamban,
   },
   {
@@ -477,11 +477,11 @@ export const places: Place[] = [
   },
   {
     slug: "rameshwaram-island",
-    name: "Rameshwaram Island",
+    name: "Rameswaram Island",
     description:
       "Discover temples, beaches, viewpoints, historic places and local experiences across the island.",
     details:
-      "Rameshwaram (also spelt Rameswaram) sits on Pamban Island in the Ramanathapuram district of Tamil Nadu. With a car or a hired vehicle, most of the island's sights can be covered over a day or two from SHA Stays.",
+      "Rameswaram sits on Pamban Island in the Ramanathapuram district of Tamil Nadu. With a car or a hired vehicle, most of the island's sights can be covered over a day or two from SHA Stays.",
     photo: photos.corridor,
   },
 ];
@@ -490,7 +490,7 @@ export const locationFacts = [
   { value: "5 km", label: "Ramanathaswamy Temple" },
   { value: "200 m", label: "Abdul Kalam Memorial" },
   { value: "NH 87", label: "On the highway" },
-  { value: "Rameshwaram", label: "Tamil Nadu" },
+  { value: "Rameswaram", label: "Tamil Nadu" },
 ] as const;
 
 export const stayFacts = [
@@ -653,7 +653,7 @@ const [kingRoom, queenRoom] = rooms;
 
 export const faqs = [
   {
-    question: "Where is SHA Stays in Rameshwaram?",
+    question: "Where is SHA Stays in Rameswaram?",
     answer:
       `SHA Stays is at ${contact.addressLines.join(", ")}. It is on NH 87, about 200 m from the Dr. A.P.J. Abdul Kalam Memorial and about 5 km from Ramanathaswamy Temple.`,
   },
@@ -736,7 +736,7 @@ export const faqs = [
   },
   {
     question: "Can we book the whole property for a group?",
-    answer: `Yes. Families and groups of up to ${maxGroupSize} guests can book all six rooms as a private stay in Rameshwaram. We quote for your dates and group size when you enquire.`,
+    answer: `Yes. Families and groups of up to ${maxGroupSize} guests can book all six rooms as a private stay in Rameswaram. We quote for your dates and group size when you enquire.`,
   },
   {
     question: "Which languages do you speak?",
@@ -824,7 +824,7 @@ const gp = {
   },
   signboard: {
     src: "/images/gallery/highway-signboard.webp",
-    alt: "The SHA Stays signboard beside the highway in Rameshwaram, pointing travellers to the stay",
+    alt: "The SHA Stays signboard beside the highway in Rameswaram, pointing travellers to the stay",
     caption: "Our signboard on the highway",
     focus: "object-[center_70%]",
   },
@@ -929,7 +929,7 @@ export const pillars = [
   },
   {
     title: "Location",
-    text: "Conveniently located for exploring Rameshwaram.",
+    text: "Conveniently located for exploring Rameswaram.",
   },
   {
     title: "Comfort",

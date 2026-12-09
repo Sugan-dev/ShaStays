@@ -55,7 +55,7 @@ export function SiteHeader() {
   return (
     <>
       <div className="bg-forest px-4 py-2 text-center text-[0.7rem] font-medium tracking-[0.18em] text-sand uppercase sm:text-xs">
-        Now welcoming guests in Rameshwaram
+        Now welcoming guests in Rameswaram
       </div>
       <header
         className={cx(

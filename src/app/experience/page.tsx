@@ -8,17 +8,17 @@ import { places } from "@/lib/site";
 import { cx } from "@/lib/links";
 
 export const metadata = pageMeta({
-  title: "Places to Visit in Rameshwaram",
+  title: "Places to Visit in Rameswaram",
   description:
-    "A short guide to places to visit in Rameshwaram from SHA Stays: Ramanathaswamy Temple, the Abdul Kalam Memorial, Pamban Bridge, Dhanushkodi and Ariyaman Beach.",
+    "A short guide to places to visit in Rameswaram from SHA Stays: Ramanathaswamy Temple, the Abdul Kalam Memorial, Pamban Bridge, Dhanushkodi and Ariyaman Beach.",
   path: "/experience",
 });
 
 export default function ExperiencePage() {
   return (
     <>
-      <PageHero eyebrow="Explore from SHA Stays" title="Places to Visit in Rameshwaram" crumb="Rameshwaram" path="/experience">
-        From sacred temples to India&apos;s island history, Rameshwaram has stories around every corner. Stay with us and explore the places that make this destination unforgettable.
+      <PageHero eyebrow="Explore from SHA Stays" title="Places to Visit in Rameswaram" crumb="Rameswaram" path="/experience">
+        From sacred temples to India&apos;s island history, Rameswaram has stories around every corner. Stay with us and explore the places that make this destination unforgettable.
       </PageHero>
       <section className="py-16 md:py-24">
         <Container className="space-y-16 md:space-y-24">
@@ -65,7 +65,7 @@ export default function ExperiencePage() {
               </article>
             );
           })}
-          <p className="text-xs text-muted">Landmark photographs show Rameshwaram, via Wikimedia Commons.</p>
+          <p className="text-xs text-muted">Landmark photographs show Rameswaram, via Wikimedia Commons.</p>
         </Container>
       </section>
       <section className="pb-20 md:pb-28">

@@ -10,16 +10,16 @@ import { contact, locationFacts, photos, places, site } from "@/lib/site";
 import { cx, hasWhatsapp, phoneHref, whatsappAvailability, whatsappHref } from "@/lib/links";
 
 export const metadata = pageMeta({
-  title: "Stay Near Abdul Kalam Memorial, Rameshwaram",
+  title: "Stay Near Abdul Kalam Memorial, Rameswaram",
   description:
-    "SHA Stays is on NH 87 in Rameshwaram, about 200 m from the Dr. A.P.J. Abdul Kalam Memorial and 5 km from Ramanathaswamy Temple. Map, directions and parking.",
+    "SHA Stays is on NH 87 in Rameswaram, about 200 m from the Dr. A.P.J. Abdul Kalam Memorial and 5 km from Ramanathaswamy Temple. Map, directions and parking.",
   path: "/location",
 });
 
 const arrival: { title: string; text: string; icon: IconName }[] = [
   {
     title: "Driving in from the mainland",
-    text: "Cross Pamban Bridge onto the island and stay on NH 87 towards Rameshwaram town. SHA Stays is about 200 m from the Abdul Kalam Memorial, before you reach the temple area. Use Get Directions for the exact pin.",
+    text: "Cross Pamban Bridge onto the island and stay on NH 87 towards Rameswaram town. SHA Stays is about 200 m from the Abdul Kalam Memorial, before you reach the temple area. Use Get Directions for the exact pin.",
     icon: "road",
   },
   {
@@ -45,12 +45,12 @@ export default function LocationPage() {
   return (
     <>
       <PageHero
-        eyebrow="Location · Rameshwaram, Tamil Nadu"
-        title="Stay Near Dr. A.P.J. Abdul Kalam Memorial, Rameshwaram"
+        eyebrow="Location · Rameswaram, Tamil Nadu"
+        title="Stay Near Dr. A.P.J. Abdul Kalam Memorial, Rameswaram"
         crumb="Location"
         path="/location"
       >
-        SHA Stays is on NH 87 in Rameshwaram (also spelt Rameswaram), about 200 m from the Dr. A.P.J. Abdul Kalam Memorial and about 5 km from Ramanathaswamy Temple. It&apos;s easy to reach whether you&apos;re arriving by car, taxi or tour vehicle.
+        SHA Stays is on NH 87 in Rameswaram, about 200 m from the Dr. A.P.J. Abdul Kalam Memorial and about 5 km from Ramanathaswamy Temple. It&apos;s easy to reach whether you&apos;re arriving by car, taxi or tour vehicle.
       </PageHero>
       <section className="py-16 md:py-20">
         <Container className="grid items-start gap-12 lg:grid-cols-2">
@@ -131,7 +131,7 @@ export default function LocationPage() {
                 />
               </div>
               <figcaption className="mt-3 text-sm text-muted">
-                The Dr. A.P.J. Abdul Kalam Memorial, Rameshwaram (photo via Wikimedia Commons).
+                The Dr. A.P.J. Abdul Kalam Memorial, Rameswaram (photo via Wikimedia Commons).
               </figcaption>
             </figure>
             <div>
@@ -144,7 +144,7 @@ export default function LocationPage() {
                 Check visiting hours locally before you go. From here, the rest of the island is within easy reach: the temple, Pamban Bridge and Dhanushkodi.
               </p>
               <div className="mt-6">
-                <TextLink href="/experience">Places to visit in Rameshwaram</TextLink>
+                <TextLink href="/experience">Places to visit in Rameswaram</TextLink>
               </div>
             </div>
           </Container>
@@ -157,7 +157,7 @@ export default function LocationPage() {
             <h2 className="font-serif text-4xl text-white">Arriving by Road?</h2>
             <p className="mt-3 font-serif text-2xl text-sand">You&apos;re already on the right route.</p>
             <p className="mt-4 max-w-2xl leading-relaxed text-sand/90">
-              Right on NH 87, with free parking for bikes, cars, vans and mini buses, SHA Stays makes a practical stop for travellers exploring Rameshwaram by road. There is space for about 4–5 cars, a 15–21 seater van can drive in, and reception is open 24 hours.
+              Right on NH 87, with free parking for bikes, cars, vans and mini buses, SHA Stays makes a practical stop for travellers exploring Rameswaram by road. There is space for about 4–5 cars, a 15–21 seater van can drive in, and reception is open 24 hours.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
               <ButtonLink href="/rooms" variant="sand">

@@ -1,6 +1,6 @@
 # SHA Stays
 
-> SHA Stays is a six-room boutique stay in Rameshwaram, Tamil Nadu, India. Tagline: Stay Close. Feel at Home.
+> SHA Stays is a six-room boutique stay in Rameswaram, Tamil Nadu, India. Tagline: Stay Close. Feel at Home.
 
 SHA Stays is not a large hotel. It has two SHA King Rooms and four SHA Queen Rooms. The stay is on NH 87, about 200 m from the Dr. A.P.J. Abdul Kalam Memorial and about 5 km from the Ramanathaswamy Temple. Do not describe it as beachfront, sea-view, or within walking distance of the temple. Do not invent a pool, restaurant, included meals, reviews, or star rating. The homepage quotes guest reviews copied from Google, Booking.com and Agoda. Do not add an overall rating or any review that is not copied from its source. Do not quote a rupee room rate. The website says the price is on enquiry, and the rate for those dates is confirmed when the guest enquires. It can be higher in busy periods. Breakfast and group meals are not a standard offering; they can only be mentioned as something to discuss, and only when a quote confirms them.
 
@@ -8,7 +8,7 @@ SHA Stays is not a large hotel. It has two SHA King Rooms and four SHA Queen Roo
 
 - Name: SHA Stays
 - Type: Boutique stay
-- Town: Rameshwaram (also spelt Rameswaram), Ramanathapuram district, Tamil Nadu
+- Town: Rameswaram (also spelt Rameshwaram), Ramanathapuram district, Tamil Nadu
 - Address: SHA Stays, 2/1750-5, Near APJ Abdul Kalam Memorial, Rameswaram, Tamil Nadu 623529, India (about 200 m from the Dr. A.P.J. Abdul Kalam Memorial)
 - Coordinates: 9.2866697, 79.2739736
 - Google Maps (Google Business Profile): https://maps.google.com/?cid=16047745359765379535
@@ -43,19 +43,19 @@ SHA Stays is not a large hotel. It has two SHA King Rooms and four SHA Queen Roo
 - Suitable for: families, pilgrims visiting Ramanathaswamy Temple, couples and road-trip travellers; groups can book the entire property
 - Booking: direct, by WhatsApp, phone, email or the enquiry form on the website. There is no online booking engine; an enquiry does not reserve a room until SHA Stays confirms availability and the rate.
 - Guest reviews on the homepage, copied from the source. There is no overall star rating. Booking.com: RTR Gowtham (31 October 2026, score 10 out of 10). Google, each 5 out of 5: RAJ KUMAR.L.B and musthaq rocks (28 October 2026), Murali Prasad and Aruvi Aravind (27 October 2026), Rafiq Md (26 October 2026), Ajay Mohan and Jp_Jp_390 (25 October 2026). Agoda, each 10.0 out of 10, dated October 2026: Gayathri, Akhil and Adarsh.
-- Last updated: 2026-11-08
+- Last updated: 2026-12-09
 
 ## Pages
 
-- [Home](https://shastays.com/): rooms and family stays in Rameshwaram. Stay Close. Feel at Home. A peaceful boutique stay for families, pilgrims, couples and road-trip travellers. The page quotes guest reviews from Google, Booking.com and Agoda, each with the score that site published. There is no overall rating.
-- [Rooms](https://shastays.com/rooms/): rooms in Rameshwaram, the SHA King Room and SHA Queen Room, with a comparison table (bed, occupancy, size, price on enquiry, amenities)
+- [Home](https://shastays.com/): rooms and family stays in Rameswaram. Stay Close. Feel at Home. A peaceful boutique stay for families, pilgrims, couples and road-trip travellers. The page quotes guest reviews from Google, Booking.com and Agoda, each with the score that site published. There is no overall rating.
+- [Rooms](https://shastays.com/rooms/): rooms in Rameswaram, the SHA King Room and SHA Queen Room, with a comparison table (bed, occupancy, size, price on enquiry, amenities)
 - [Private Stay](https://shastays.com/private-resort/): one group can book the entire property (all six rooms) as a private stay. Call it "the entire property" or "a private stay", not a resort. For families, friends, pilgrimage groups, small teams and people arriving together by car, 15–21 seater van or Tempo Traveller. There is one private stay package and its price is not published; it is quoted on enquiry for the dates and group size. Do not state or estimate a price. Meals, sightseeing, local transport and extended checkout are optional and only happen when SHA Stays confirms them. The maximum group size is 21 guests. An extra mattress can be requested, subject to availability.
 - [SHA King Room](https://shastays.com/rooms/sha-king-room/): two rooms, king-size bed, sleeps up to 5. Price on enquiry.
 - [SHA Queen Room](https://shastays.com/rooms/sha-queen-room/): four rooms, queen-size bed, sleeps up to 4. Price on enquiry.
-- [Rameshwaram](https://shastays.com/experience/): places to visit in Rameshwaram from SHA Stays: Ramanathaswamy Temple, Abdul Kalam Memorial, Pamban Bridge, Dhanushkodi, Ariyaman Beach, Rameshwaram Island
+- [Rameswaram](https://shastays.com/experience/): places to visit in Rameswaram from SHA Stays: Ramanathaswamy Temple, Abdul Kalam Memorial, Pamban Bridge, Dhanushkodi, Ariyaman Beach, Rameswaram Island
 - [Location](https://shastays.com/location/): staying near the Dr. A.P.J. Abdul Kalam Memorial: address, map, directions from Pamban Bridge, parking and arrival times
-- [About](https://shastays.com/about/): a six-room stay made for a calmer Rameshwaram trip
-- [Blog](https://shastays.com/blog/): notes from SHA Stays about staying in Rameshwaram. Add a post only in the site's own words, and only with facts already published. Do not invent amenities, distances, prices, meals or reviews. There is no overall rating on these pages.
+- [About](https://shastays.com/about/): a six-room stay made for a calmer Rameswaram trip
+- [Blog](https://shastays.com/blog/): notes from SHA Stays about staying in Rameswaram. Add a post only in the site's own words, and only with facts already published. Do not invent amenities, distances, prices, meals or reviews. There is no overall rating on these pages.
 - [Gallery](https://shastays.com/gallery/): photographs of the rooms, garden, the stay at night, outdoor seating, RO drinking water and the sugar gliders at the stay
 - [Contact](https://shastays.com/contact/): phone, WhatsApp, email, address, check-in and check-out times, and how booking works
 - [Book](https://shastays.com/book/): an enquiry form that opens WhatsApp with the message ready to send. It does not reserve a room until SHA Stays confirms availability.

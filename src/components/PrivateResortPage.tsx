@@ -83,7 +83,7 @@ function Hero() {
         <div className="rise">
           <Breadcrumbs tone="light" items={[{ name: "Private Stay", path: "/private-resort" }]} />
         </div>
-        <h1 className="rise eyebrow text-sand">Private group stay in Rameshwaram</h1>
+        <h1 className="rise eyebrow text-sand">Private group stay in Rameswaram</h1>
         <p className="rise rise-delay-1 mt-5 max-w-4xl font-serif text-[clamp(2.9rem,6.4vw,5.75rem)] leading-[0.95] text-white [text-shadow:0_2px_24px_rgba(8,20,17,0.55)]">
           Your Group.
           <br />
@@ -92,7 +92,7 @@ function Hero() {
           Your SHA.
         </p>
         <p className="rise rise-delay-2 mt-6 max-w-xl text-lg leading-relaxed text-white">
-          Travelling to Rameshwaram with family, friends or a group? Book the entire SHA Stays property exclusively for yourselves.
+          Travelling to Rameswaram with family, friends or a group? Book the entire SHA Stays property exclusively for yourselves.
         </p>
         <div className="rise rise-delay-3 mt-8 flex flex-wrap gap-3">
           <ButtonLink href="#quote">Plan Your Group Stay</ButtonLink>
@@ -159,7 +159,7 @@ function Audiences() {
         <div className="max-w-2xl">
           <p className={eyebrow}>Arriving together</p>
           <h2 className="mt-3 font-serif text-4xl leading-[1.05] text-forest md:text-6xl">
-            Coming to Rameshwaram as a group?
+            Coming to Rameswaram as a group?
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             Whether you&apos;re travelling in a Tempo Traveller, mini bus, van or multiple cars, SHA Stays gives your entire group one private place to stay.
@@ -232,7 +232,7 @@ function Story() {
             Travel Together. Stay Together.
           </h2>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-charcoal/85">
-            <p>The best part of a group trip isn&apos;t just reaching Rameshwaram.</p>
+            <p>The best part of a group trip isn&apos;t just reaching Rameswaram.</p>
             <p>It&apos;s what happens after you arrive.</p>
             <p>Everyone comes back to the same place.</p>
             <p>Grandparents can rest.</p>
@@ -242,7 +242,7 @@ function Story() {
             <p>And at the end of the day, everyone has one place to return to.</p>
           </div>
           <p className="mt-8 font-serif text-3xl leading-snug text-forest italic md:text-4xl">
-            SHA Stays becomes your group&apos;s private base in Rameshwaram.
+            SHA Stays becomes your group&apos;s private base in Rameswaram.
           </p>
         </div>
       </Container>
@@ -310,7 +310,7 @@ function Packages() {
     <section className="py-20 md:py-28">
       <Container>
         <div className="max-w-2xl">
-          <p className={eyebrow}>Group stay in Rameshwaram</p>
+          <p className={eyebrow}>Group stay in Rameswaram</p>
           <h2 className="mt-3 font-serif text-4xl leading-[1.05] text-forest md:text-6xl">
             One Package. The Whole Place.
           </h2>
@@ -416,7 +416,7 @@ function Explore() {
           )}
         </div>
         <p className="mt-12 font-serif text-3xl leading-snug text-forest italic md:text-4xl">
-          One private base for your entire Rameshwaram trip.
+          One private base for your entire Rameswaram trip.
         </p>
       </Container>
     </section>
@@ -431,7 +431,7 @@ function Gallery() {
           <p className={eyebrow}>SHA Stays</p>
           <h2 className="mt-3 font-serif text-4xl leading-[1.05] text-forest md:text-6xl">The place, and the trip</h2>
           <p className="mt-5 text-lg leading-relaxed text-muted">
-            Property photographs are of SHA Stays. Landmark photographs show Rameshwaram. Empty frames are ready for group and vehicle pictures when we add them.
+            Property photographs are of SHA Stays. Landmark photographs show Rameswaram. Empty frames are ready for group and vehicle pictures when we add them.
           </p>
         </div>
         <div className="mt-12 grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -541,12 +541,12 @@ function Closing() {
   return (
     <section className="bg-forest text-ivory">
       <Container className="py-20 md:py-28">
-        <p className="eyebrow text-sand">SHA Stays · Rameshwaram</p>
+        <p className="eyebrow text-sand">SHA Stays · Rameswaram</p>
         <h2 className="mt-4 max-w-3xl font-serif text-5xl leading-[1.02] text-white md:text-7xl">
           Bring Your People. We&apos;ll Keep the Place.
         </h2>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-sand/90">
-          Planning a Rameshwaram trip with your family, friends or group?
+          Planning a Rameswaram trip with your family, friends or group?
         </p>
         <p className="mt-4 max-w-xl font-serif text-3xl leading-snug text-white md:text-4xl">
           Reserve SHA Stays exclusively for your group.

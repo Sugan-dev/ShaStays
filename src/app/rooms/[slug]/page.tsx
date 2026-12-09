@@ -34,10 +34,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const room = getRoom(slug);
   if (!room) return {};
   return pageMeta({
-    title: `${room.name} in Rameshwaram`,
+    title: `${room.name} in Rameswaram`,
     description: site.showRoomPrices
-      ? `${room.name} at SHA Stays, Rameshwaram: from ${formatRupees(room.priceFrom)} a night, sleeps up to ${room.maxGuests}, ${room.bed.toLowerCase()}, AC, private bathroom and Wi-Fi. Near the Abdul Kalam Memorial.`
-      : `${room.name} at SHA Stays, Rameshwaram: sleeps up to ${room.maxGuests}, ${room.bed.toLowerCase()}, AC, private bathroom and Wi-Fi. The rate is confirmed when you enquire. Near the Abdul Kalam Memorial.`,
+      ? `${room.name} at SHA Stays, Rameswaram: from ${formatRupees(room.priceFrom)} a night, sleeps up to ${room.maxGuests}, ${room.bed.toLowerCase()}, AC, private bathroom and Wi-Fi. Near the Abdul Kalam Memorial.`
+      : `${room.name} at SHA Stays, Rameswaram: sleeps up to ${room.maxGuests}, ${room.bed.toLowerCase()}, AC, private bathroom and Wi-Fi. The rate is confirmed when you enquire. Near the Abdul Kalam Memorial.`,
     path: `/rooms/${room.slug}`,
   });
 }
@@ -62,7 +62,7 @@ export default async function RoomPage({ params }: Props) {
               ]}
             />
             <p className="eyebrow text-terracotta-deep">
-              {room.bed} · {room.countLabel} · Rameshwaram
+              {room.bed} · {room.countLabel} · Rameswaram
             </p>
             <h1 className="mt-4 font-serif text-5xl leading-[1.02] text-forest md:text-7xl">{room.name}</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{room.description}</p>

@@ -1,6 +1,6 @@
 # SHA Stays — guide for AI agents
 
-Marketing website for **SHA Stays**, a six-room boutique stay in Rameshwaram, Tamil Nadu, India (live at https://shastays.com). There is no backend, database, payments or booking engine: every "booking" is an enquiry handed off to WhatsApp (falling back to email).
+Marketing website for **SHA Stays**, a six-room boutique stay in Rameswaram, Tamil Nadu, India (live at https://shastays.com). There is no backend, database, payments or booking engine: every "booking" is an enquiry handed off to WhatsApp (falling back to email).
 
 ## Stack
 
@@ -53,7 +53,7 @@ src/
     private-resort/    "Private Stay" — book the whole property; renders components/PrivateResortPage.tsx.
     book/, contact/    Both embed <InquiryForm />.
     location/          "Stay near the Abdul Kalam Memorial": address, directions, parking, arrival.
-    experience/        "Places to visit in Rameshwaram" (renders `places` with their `details`).
+    experience/        "Places to visit in Rameswaram" (renders `places` with their `details`).
     blog/, blog/[slug]/  Journal. Posts live in `lib/blog.ts` (list, detail, sitemap and BlogPosting JSON-LD).
     about/, gallery/, not-found.tsx
     sitemap.ts, robots.ts, manifest.ts   Static (`dynamic = "force-static"`).
@@ -86,7 +86,7 @@ scripts/optimize-images.mjs   The image pipeline.
 
 Client components (`"use client"`) are only: `SiteHeader` (mobile menu, scrolled shadow), `MobileActionBar`, `InquiryForm`, `PrivateStayForm`, `LazyImage`, `Analytics`, `ReviewSlider` (homepage review carousel and expand/collapse). Keep everything else as server components.
 
-Navigation labels: Home, Rooms, Private Stay (`/private-resort`), Rameshwaram (`/experience`), Gallery, Contact, plus a "Book Now" button. The `/private-resort` and `/experience` URLs are kept for SEO stability; only the labels changed.
+Navigation labels: Home, Rooms, Private Stay (`/private-resort`), Rameswaram (`/experience`), Gallery, Contact, plus a "Book Now" button. The `/private-resort` and `/experience` URLs are kept for SEO stability; only the labels changed.
 
 ## How things work
 
@@ -115,15 +115,15 @@ Prefilled WhatsApp messages live in `links.ts`: `whatsappAvailability` (general)
 
 ### SEO
 - Every page exports `metadata = pageMeta({ title, description, path })`. `path` is used for the canonical URL (trailing slash is added). `pageMeta` appends " | SHA Stays", so don't put the brand in `title`. The root layout deliberately sets no canonical (it would be inherited by the 404 page).
-- One descriptive H1 per page that names the page's subject and "Rameshwaram". On the home and private-stay heroes the small eyebrow line is the H1 and the big tagline ("Stay Close. Feel at Home.", "Your Group. Your Stay. Your SHA.") is a `<p>`; keep it that way.
-- Search intent per page: `/` rooms and family stays in Rameshwaram; `/rooms` rooms; `/private-resort` private group stay; `/location` stay near the Abdul Kalam Memorial (address, directions, parking); `/experience` places to visit in Rameshwaram; `/blog` notes from the stay. Strengthen these pages rather than adding near-duplicate landing pages. A blog post should not repeat a page that already answers the same query.
+- One descriptive H1 per page that names the page's subject and "Rameswaram". On the home and private-stay heroes the small eyebrow line is the H1 and the big tagline ("Stay Close. Feel at Home.", "Your Group. Your Stay. Your SHA.") is a `<p>`; keep it that way.
+- Search intent per page: `/` rooms and family stays in Rameswaram; `/rooms` rooms; `/private-resort` private group stay; `/location` stay near the Abdul Kalam Memorial (address, directions, parking); `/experience` places to visit in Rameswaram; `/blog` notes from the stay. Strengthen these pages rather than adding near-duplicate landing pages. A blog post should not repeat a page that already answers the same query.
 - `layout.tsx` injects the site-wide graph: `WebSite` + `LodgingBusiness` (address, geo, phones, `sameAs` incl. Instagram, amenities from `sharedAmenities` + `propertyAmenities`, `priceRange` from the lowest `priceFrom`, `knowsLanguage`) containing one `HotelRoom` per room (`@id` `/rooms/<slug>/#room`, bed, `occupancy` from `maxGuests`, `floorSize` from `roomSize`). `Breadcrumbs` injects a `BreadcrumbList`; home and /private-resort inject `FAQPage` graphs from their visible FAQs. Everything is generated from `site.ts`, so updating a fact there updates the JSON-LD. Guest reviews stay out of this graph: no `Review` and no `AggregateRating`, because the site does not publish an overall rating.
 - `sitemap.ts` lists static paths by hand, derives room URLs from `rooms` and blog URLs from `posts`, includes image entries, and has a hardcoded `lastModified` (bump it when content changes). Each post uses its own date. `/blog` emits a `Blog` graph and each post a `BlogPosting` (author is SHA Stays, the organisation). No `Review` or `AggregateRating` on either.
 - `LazyImage` also renders a `<noscript>` image so crawlers that don't run JavaScript still find photos.
 - `robots.ts` allows everything and names two groups explicitly: search and AI-search agents (Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, …) and model-training crawlers (GPTBot, ClaudeBot, Google-Extended, …). Training is allowed by the owner's choice and is a separate decision from search visibility: to opt out of training, disallow only the training group. Never disallow the search group. There are no private routes to block (static site, no API).
 - Extractable facts matter for AI answers: keep key facts as plain HTML text (the room comparison `<table>` on /rooms, the visible FAQs, the `<address>` on /contact, and each homepage review quotation), not only in images or client-side UI. The review slider only clips long cards visually; the full quotation stays in the HTML. Google scores stay out of 5. Booking.com and Agoda scores stay out of 10, as published.
 - NAP consistency with the Google Business Profile (`https://maps.google.com/?cid=16047745359765379535`): name "SHA Stays", address "2/1750-5, Near APJ Abdul Kalam Memorial, Rameswaram, Tamil Nadu 623529, India", phones "+91 93458 51313" (primary) and "+91 74181 43765", email shastaysrmm@gmail.com. These live once in `address`/`contact` in `site.ts` (with `geo`, `googleMapsUrl`, `facebook` and `listings`); never retype them in JSX. The homepage title and description start with "SHA Stays Rameswaram". "Find us on Google Maps" links (footer, `MapPanel`) and the map embed point to the profile; "Get Directions" uses Google directions to the profile's coordinates.
-- The town is spelt "Rameshwaram" in copy, except the postal address and the homepage title/description lead, which use the postal/Google spelling "Rameswaram"; "Rameswaram" (the Wikipedia/Google Maps spelling) appears as "also spelt" on /location and /experience and as the name of the `containedInPlace` `City` in the JSON-LD (with "Rameshwaram" as `alternateName` and a Wikipedia `sameAs`). Don't add more variants to copy.
+- The town is spelt "Rameswaram" in copy, titles, meta descriptions and JSON-LD. `public/llms.txt` may note "Rameshwaram" once, as an alternate spelling people search for. Don't add that variant anywhere else, and don't change URLs or slugs that already use the old spelling.
 
 ### Analytics and verification (optional, build-time env vars)
 - `NEXT_PUBLIC_GA_ID` (GA4 measurement ID): when set, `Analytics` loads gtag.js and tracks `whatsapp_click`, `phone_click`, `email_click`, `directions_click`, `booking_cta_click` (link clicks) and `generate_lead` (enquiry form submits, via `trackEvent` in `lib/analytics.ts`). When unset, nothing loads.
@@ -152,13 +152,13 @@ This is a real business; inaccurate claims are a problem. From `public/llms.txt`
 - Reviews: `reviews` in `site.ts` holds genuine guest reviews copied word for word, with their source. Google ratings stay out of 5. Booking.com and Agoda scores stay out of 10, shown as published, not converted to stars. `Reviews` renders them, or "Your stay could be our next story." when the list is empty. Never add ratings/reviews to JSON-LD, and never publish an overall rating unless the source states one. Guest wording such as "resort" or "budget" stays inside the quotation; do not adopt it in the site's own copy.
 - Avoid the words cheap, budget, small rooms, basic, best hotel, luxury resort. Don't oversell.
 - Only use photos that are actually of SHA Stays for the property. Leave a field blank rather than guessing: empty contact fields fall back to `/contact` links or placeholder text (`links.ts`), a room without `image` shows a coloured panel, and `privateGallery` slots without `src` render as placeholders.
-- Spelling: "Rameshwaram" (site copy), Indian English (`en-IN`).
+- Spelling: "Rameswaram" (site copy), Indian English (`en-IN`).
 
 ## Checklists
 
 **Adding a page:** create `src/app/<route>/page.tsx` exporting `metadata = pageMeta(...)`; use `PageHero` (which renders breadcrumbs); add to `nav`/`footerNav` in `site.ts` if it should be linked; add to `sitemap.ts`; add a line to `public/llms.txt`.
 
-**Adding a blog post:** add an entry to `posts` in `src/lib/blog.ts` (`slug`, `title`, `description`, `date` as `YYYY-MM-DD`, optional `updated`, optional `image`, and `blocks` of paragraphs, `h2`s and lists). The list, the detail page, the sitemap and the `BlogPosting` JSON-LD pick it up. The title is the H1; include "Rameshwaram" when it reads naturally. Only use confirmed facts, and do not restate a page that already covers the same query. Mention a new fact in `public/llms.txt`. Then bump `lastModified` in `sitemap.ts`.
+**Adding a blog post:** add an entry to `posts` in `src/lib/blog.ts` (`slug`, `title`, `description`, `date` as `YYYY-MM-DD`, optional `updated`, optional `image`, and `blocks` of paragraphs, `h2`s and lists). The list, the detail page, the sitemap and the `BlogPosting` JSON-LD pick it up. The title is the H1; include "Rameswaram" when it reads naturally. Only use confirmed facts, and do not restate a page that already covers the same query. Mention a new fact in `public/llms.txt`. Then bump `lastModified` in `sitemap.ts`.
 
 **Adding a room type:** add to `rooms` in `site.ts` (slug, photos, confirmed `priceFrom` and `maxGuests`, etc.; `sitemap.ts` and JSON-LD pick it up automatically); add its URL to `llms.txt`; update counts in copy (`trustBar`, `reasons`, `stayFacts`, the homepage Rooms/Private Stay copy in `HomePage.tsx`, gallery text, `numberOfRooms` in `seo.ts`, `llms.txt`). Note the layout assumes two room types: `rooms/[slug]/page.tsx` links to a single "Also at SHA Stays" room, and `RoomCard` / the room page alternate forest vs sand panels via `room.number === "01"`.
 

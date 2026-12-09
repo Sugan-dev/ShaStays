@@ -4,9 +4,9 @@ import { privateHero } from "@/lib/private-resort";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Private Group Stay in Rameshwaram",
+  title: "Private Group Stay in Rameswaram",
   description:
-    "Planning a family or group trip to Rameshwaram? Book all six rooms at SHA Stays as a private group stay for up to 21 guests. Enquire about your dates and vehicle.",
+    "Planning a family or group trip to Rameswaram? Book all six rooms at SHA Stays as a private group stay for up to 21 guests. Enquire about your dates and vehicle.",
   path: "/private-resort",
 });
 

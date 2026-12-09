@@ -10,7 +10,7 @@ export function Reviews() {
       <Container>
         {reviews.length > 0 ? (
           <>
-            <SectionIntro eyebrow="Guest reviews" title={<span id="reviews-title">Loved by travellers visiting Rameshwaram.</span>}>
+            <SectionIntro eyebrow="Guest reviews" title={<span id="reviews-title">Loved by travellers visiting Rameswaram.</span>}>
               From guests on Google, Booking.com and Agoda. Each score is shown as that site published it.
             </SectionIntro>
             <ReviewSlider reviews={reviews} />
@@ -23,7 +23,7 @@ export function Reviews() {
                 Your stay could be our next story.
               </h2>
               <p className="mt-4 max-w-lg leading-relaxed text-muted">
-                SHA Stays is a small, six-room stay in Rameshwaram. Come and stay with us, then tell other travellers how it went.
+                SHA Stays is a small, six-room stay in Rameswaram. Come and stay with us, then tell other travellers how it went.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 md:justify-end">

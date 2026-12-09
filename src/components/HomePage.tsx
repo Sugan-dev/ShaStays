@@ -29,7 +29,7 @@ const privateHighlights = [
   "Suits road trips by car or 15–21 seater van",
   "Convenient parking",
   "Groups of up to 21 guests",
-  "Your base for Rameshwaram sightseeing",
+  "Your base for Rameswaram sightseeing",
 ];
 
 const featuredPlaces = ["ramanathaswamy-temple", "abdul-kalam-memorial", "pamban-bridge", "dhanushkodi"]
@@ -73,14 +73,14 @@ function Hero() {
       </picture>
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-deep via-forest-deep/60 to-forest-deep/10 lg:bg-[linear-gradient(100deg,rgba(16,40,34,0.9)_0%,rgba(16,40,34,0.75)_36%,rgba(16,40,34,0.3)_64%,rgba(16,40,34,0.08)_100%)]" />
       <Container className="flex min-h-[calc(100svh-6.5rem)] flex-col justify-end pt-12 pb-8 md:pt-24 md:pb-16 lg:min-h-[min(calc(100svh-6.5rem),52rem)]">
-        <h1 className="rise eyebrow text-sand">Rooms &amp; family stays in Rameshwaram</h1>
+        <h1 className="rise eyebrow text-sand">Rooms &amp; family stays in Rameswaram</h1>
         <p className="rise rise-delay-1 mt-4 max-w-4xl font-serif text-[clamp(3.1rem,8vw,6.75rem)] leading-[0.92] text-white [text-shadow:0_2px_24px_rgba(8,20,17,0.5)]">
           Stay Close.
           <br />
           Feel at Home.
         </p>
         <p className="rise rise-delay-2 mt-4 max-w-lg text-[1.05rem] leading-relaxed text-white md:mt-5 md:text-xl">
-          A peaceful boutique stay in Rameshwaram, close to the places that matter.
+          A peaceful boutique stay in Rameswaram, close to the places that matter.
         </p>
         <ul className="rise rise-delay-2 mt-4 flex max-w-2xl flex-wrap items-center gap-x-3 gap-y-1 text-[0.8rem] text-ivory sm:text-sm md:mt-5">
           <li className="flex items-center gap-1.5">
@@ -139,9 +139,9 @@ function Intro() {
     <section className="py-20 md:py-28">
       <Container className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
         <div className="reveal">
-          <SectionIntro eyebrow="Welcome to SHA Stays" title="A quieter way to experience Rameshwaram.">
+          <SectionIntro eyebrow="Welcome to SHA Stays" title="A quieter way to experience Rameswaram.">
             <p>
-              SHA Stays is a thoughtfully designed, six-room boutique stay in Rameshwaram: a comfortable, convenient base for families, pilgrims, couples and road-trip travellers exploring the island.
+              SHA Stays is a thoughtfully designed, six-room boutique stay in Rameswaram: a comfortable, convenient base for families, pilgrims, couples and road-trip travellers exploring the island.
             </p>
             <p className="mt-4">
               Stay near the{" "}
@@ -172,7 +172,7 @@ function Rooms() {
   return (
     <section id="rooms" className="border-y border-line bg-paper py-20 md:py-28">
       <Container>
-        <SectionIntro eyebrow="Rooms in Rameshwaram" title="Comfortable rooms for couples and families.">
+        <SectionIntro eyebrow="Rooms in Rameswaram" title="Comfortable rooms for couples and families.">
           Two SHA King Rooms and four SHA Queen Rooms, each with a private bathroom, air conditioning, Wi-Fi and power backup.
         </SectionIntro>
         <div className="mt-12 grid gap-16 md:grid-cols-2 md:gap-8 lg:gap-12">
@@ -260,9 +260,9 @@ function Explore() {
     <section className="bg-sand/40 py-20 md:py-28">
       <Container>
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionIntro eyebrow="Explore Rameshwaram" title="Plan your Rameshwaram trip from SHA." />
+          <SectionIntro eyebrow="Explore Rameswaram" title="Plan your Rameswaram trip from SHA." />
           <div className="shrink-0">
-            <TextLink href="/experience">Places to visit in Rameshwaram</TextLink>
+            <TextLink href="/experience">Places to visit in Rameswaram</TextLink>
           </div>
         </div>
         <ul className="mt-12 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
@@ -295,7 +295,7 @@ function Explore() {
             ) : null,
           )}
         </ul>
-        <p className="mt-4 text-xs text-muted">Landmark photographs show Rameshwaram, via Wikimedia Commons.</p>
+        <p className="mt-4 text-xs text-muted">Landmark photographs show Rameswaram, via Wikimedia Commons.</p>
         <div className="mt-12 grid gap-6 border-t border-forest/10 pt-8 md:grid-cols-[1fr_auto] md:items-center">
           <div className="flex gap-3">
             <Icon name="pin" className="mt-0.5 text-forest" />
@@ -324,7 +324,7 @@ function DayAtSha() {
     <section className="py-20 md:py-28">
       <Container className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
         <div>
-          <SectionIntro eyebrow="A day at SHA" title="Your Rameshwaram day, made simple." />
+          <SectionIntro eyebrow="A day at SHA" title="Your Rameswaram day, made simple." />
           <ol className="mt-10">
             {dayPlan.map((step, index) => (
               <li key={step.time} className="reveal relative grid grid-cols-[2.75rem_1fr] gap-5 pb-8 last:pb-0">

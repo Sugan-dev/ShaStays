@@ -9,7 +9,7 @@ import { maxGroupSize, photos, places, rooms, type Place } from "@/lib/site";
  */
 
 export const privateHero = {
-  alt: "The garden entrance and walkway of SHA Stays in Rameshwaram",
+  alt: "The garden entrance and walkway of SHA Stays in Rameswaram",
   width: 1600,
   height: 900,
   src: "/images/hero-1600.webp",
@@ -30,7 +30,7 @@ export const privateBenefits = [
   "No unrelated guests",
   "One place for everyone",
   "Convenient group parking",
-  "A comfortable base for exploring Rameshwaram",
+  "A comfortable base for exploring Rameswaram",
 ] as const;
 
 export const privateAudiences = [
@@ -40,7 +40,7 @@ export const privateAudiences = [
   },
   {
     title: "Temple & Pilgrimage Groups",
-    text: "Groups visiting Ramanathaswamy Temple and the spiritual destinations of Rameshwaram.",
+    text: "Groups visiting Ramanathaswamy Temple and the spiritual destinations of Rameswaram.",
   },
   {
     title: "Friends Trips",
@@ -52,7 +52,7 @@ export const privateAudiences = [
   },
   {
     title: "Wedding & Family Events",
-    text: "A convenient base for families attending events in Rameshwaram.",
+    text: "A convenient base for families attending events in Rameswaram.",
   },
   {
     title: "Tour Groups",
@@ -87,7 +87,7 @@ export const privateInclusions: { title: string; text: string; icon: IconName }[
     icon: "lock",
   },
   {
-    title: "Rameshwaram Location",
+    title: "Rameswaram Location",
     text: "Near the Abdul Kalam Memorial and about 5 km from Ramanathaswamy Temple — a convenient base for the island.",
     icon: "pin",
   },
@@ -112,7 +112,7 @@ export const privateSteps = [
   {
     number: "04",
     title: "Arrive & Enjoy",
-    text: "Come to Rameshwaram, park your vehicle and enjoy the property exclusively with your group.",
+    text: "Come to Rameswaram, park your vehicle and enjoy the property exclusively with your group.",
   },
 ] as const;
 
@@ -160,7 +160,7 @@ export const privateAddOns = [
   },
   {
     title: "Local Sightseeing",
-    text: "Rameshwaram sightseeing can be coordinated for your group when you want help planning the day.",
+    text: "Rameswaram sightseeing can be coordinated for your group when you want help planning the day.",
   },
   {
     title: "Evening Refreshments",
@@ -182,7 +182,7 @@ export const privatePlaces: Place[] = [
   place("ariyaman-beach"),
   {
     slug: "rameshwaram-beach",
-    name: "Rameshwaram Beach",
+    name: "Rameswaram Beach",
     description: "Time along the shore, an easy outing from your group's private base.",
   },
 ];

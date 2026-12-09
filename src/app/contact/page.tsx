@@ -21,7 +21,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Contact Us: Phone, WhatsApp & Directions",
   description:
-    "Contact SHA Stays in Rameshwaram for rooms, availability and directions. Call, WhatsApp or email a peaceful boutique stay near the Abdul Kalam Memorial.",
+    "Contact SHA Stays in Rameswaram for rooms, availability and directions. Call, WhatsApp or email a peaceful boutique stay near the Abdul Kalam Memorial.",
   path: "/contact",
 });
 
@@ -30,8 +30,8 @@ const linkClass = "underline decoration-transparent underline-offset-4 hover:dec
 export default function ContactPage() {
   return (
     <>
-      <PageHero eyebrow="We'd love to welcome you" title="Contact SHA Stays, Rameshwaram" crumb="Contact" path="/contact">
-        Planning your Rameshwaram trip? Have a question about rooms, availability or directions? Get in touch with us.
+      <PageHero eyebrow="We'd love to welcome you" title="Contact SHA Stays, Rameswaram" crumb="Contact" path="/contact">
+        Planning your Rameswaram trip? Have a question about rooms, availability or directions? Get in touch with us.
       </PageHero>
       <section className="py-16 md:py-20" id="details">
         <Container className="grid items-start gap-12 lg:grid-cols-2">
@@ -145,7 +145,7 @@ export default function ContactPage() {
           <div>
             <h2 className="font-serif text-4xl leading-[1.05] text-forest md:text-5xl">Find us on the map</h2>
             <p className="mt-4 max-w-md leading-relaxed text-muted">
-              SHA Stays is on NH 87 in Rameshwaram, about 200 m from the Dr. A.P.J. Abdul Kalam Memorial and about 5 km
+              SHA Stays is on NH 87 in Rameswaram, about 200 m from the Dr. A.P.J. Abdul Kalam Memorial and about 5 km
               from Ramanathaswamy Temple.
             </p>
             <div className="mt-6">

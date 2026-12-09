@@ -6,9 +6,9 @@ import { pageMeta } from "@/lib/seo";
 import { galleryGroups } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: "Photo Gallery: Rooms & Garden in Rameshwaram",
+  title: "Photo Gallery: Rooms & Garden in Rameswaram",
   description:
-    "Real photographs of SHA Stays in Rameshwaram: the King and Queen rooms, private bathrooms, the garden walkway, the entrance at night and parking.",
+    "Real photographs of SHA Stays in Rameswaram: the King and Queen rooms, private bathrooms, the garden walkway, the entrance at night and parking.",
   path: "/gallery",
 });
 

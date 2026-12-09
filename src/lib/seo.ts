@@ -17,7 +17,7 @@ export const ogImage = {
   url: "/images/hero-banner.jpg",
   width: 1200,
   height: 675,
-  alt: "The garden entrance and walkway of SHA Stays in Rameshwaram",
+  alt: "The garden entrance and walkway of SHA Stays in Rameswaram",
   type: "image/jpeg",
 };
 
@@ -136,7 +136,6 @@ export function siteGraph() {
         containedInPlace: {
           "@type": "City",
           name: "Rameswaram",
-          alternateName: "Rameshwaram",
           sameAs: "https://en.wikipedia.org/wiki/Rameswaram",
         },
         ...(site.showRoomPrices
@@ -220,8 +219,8 @@ export function blogGraph() {
     "@context": "https://schema.org",
     "@type": "Blog",
     "@id": `${url}#blog`,
-    name: "Notes from Rameshwaram",
-    description: "Notes from SHA Stays about staying in Rameshwaram.",
+    name: "Notes from Rameswaram",
+    description: "Notes from SHA Stays about staying in Rameswaram.",
     url,
     inLanguage: "en-IN",
     publisher: { "@id": `${site.url}/#lodging` },
